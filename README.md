@@ -4,8 +4,16 @@ Static personal site for Ahmed Ibrahim Elodamy: `index.html`, `assets/styles.css
 an empty `.nojekyll`, and this note.
 
 No build step, no framework, no external requests. Open `index.html` in a browser
-and it works. No fonts, icons or analytics are fetched from anywhere: Inter ships
-with the site as one latin-subset variable woff2 in `assets/fonts/`.
+and it works. No fonts, icons or analytics are fetched from anywhere: Inter (the
+body face) and Fredoka (the DevOps wordmark only) ship as two latin-subset
+variable woff2 files in `assets/fonts/`.
+
+The hero carries a muted 18-second loop of the pipeline as its bottom layer:
+`assets/video/hero-1440.webm|mp4` and `hero-390.webm|mp4`, with a poster frame
+each. The script at the foot of `index.html` picks one file by breakpoint and by
+codec support. If the browser says it will refuse to autoplay, or the visitor
+asked for reduced motion, nothing is downloaded and the hero renders exactly as
+it does without the film.
 
 ## Push it to GitHub Pages
 

@@ -1,4 +1,16 @@
 @font-face {
+  /* the wordmark face: uppercase geometric, even strokes, flat terminals. Used
+     for the DevOps mark only, so it is one latin subset at one weight. */
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/poppins-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 100 900;
@@ -94,12 +106,46 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   flex-wrap: wrap;
 }
 
+/* The wordmark: Dev and Ops as one mark, a straight substitution into the
+   reference construction. Dev's letters sit at the top of the left block with
+   its rule underneath; Ops' rule sits at the top of the right block with its
+   letters underneath, so the two halves are the same height and the letters
+   step down by exactly one rule plus one gap. Ratios measured off the
+   reference image in cap heights (C = 85.5px there): rule thickness 0.257C,
+   rule-to-cap gap 0.404C, block gap 0.269C, rule width 0.96 of its own block.
+   Poppins' cap height is 0.70em, so each ratio is scaled by 0.70 for the em
+   values below. */
 .mark {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.19em;
+  flex: none;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 0.75;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 1px 0;
+}
+.mark > span { display: flex; flex-direction: column; }
+.mark-a { justify-content: flex-start; }
+.mark-b { justify-content: flex-end; }
+.mark-a::after,
+.mark-b::before {
+  content: "";
   display: block;
-  height: 24px;
-  width: auto;
+  height: 0.18em;
+  width: 96%;
+  margin-left: 0.06em;
+  background: currentColor;
   flex: none;
 }
+/* the gap between a rule and its letters, less the line box's descent slack
+   so the measured ink gap lands on 0.404 cap heights */
+.mark-a::after { margin-top: 0.253em; }
+.mark-b::before { margin-bottom: 0.253em; }
 
 .topbar nav {
   display: flex;
@@ -158,9 +204,9 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   text-align: center;
 }
 
-.hero .eyebrow { margin-bottom: 18px; }
-.hero h1 { font-size: clamp(2.05rem, min(5.1vw, 6.6vh), 3.6rem); margin: 0 0 20px; }
-.hero .lede { max-width: 46ch; margin: 0 auto 14px; font-size: 18px; }
+.hero .eyebrow { margin-bottom: 18px; letter-spacing: 0.5px; }
+.hero h1 { font-size: clamp(2.05rem, min(5.1vw, 6.2vh), 3.375rem); font-weight: 800; letter-spacing: -0.015em; margin: 0 0 20px; }
+.hero .lede { max-width: 46ch; margin: 0 auto 14px; font-size: 19.5px; font-weight: 300; line-height: 1.6; }
 .hero .place { margin: 0 0 26px; color: var(--dim); }
 .hero .actions { justify-content: center; }
 .hero .btn-primary { font-weight: 600; }
@@ -1492,7 +1538,7 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 24px;
-  margin-top: 24px;
+  margin-top: 20px;
   padding: 14px 0 40px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1519,11 +1565,15 @@ h2 {
 }
 
 
+/* One centred pair above the row, not two edge controls half over the cards:
+   the cards are the subject, so nothing sits on them. */
+.rail-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
 .rail-arrow {
-  position: absolute;
-  top: calc(50% - 9px);
-  translate: 0 -50%;
-  z-index: 3;
   display: grid;
   place-items: center;
   width: 44px;
@@ -1540,8 +1590,6 @@ h2 {
   transition: opacity 0.2s ease, color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 html:not(.js) .rail-arrow { display: none; }
-.rail-prev { left: -22px; }
-.rail-next { right: -22px; }
 .rail-arrow svg { width: 20px; height: 20px; }
 .rail-arrow svg use {
   fill: none;
@@ -1556,7 +1604,9 @@ html:not(.js) .rail-arrow { display: none; }
   background: rgba(8, 10, 14, 0.92);
 }
 .rail-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.rail-arrow:disabled { opacity: 0; pointer-events: none; }
+/* the slot goes with the button: one live arrow centres itself on the row,
+   two live arrows centre as a pair */
+.rail-arrow:disabled { display: none; }
 
 /* the heading rule spans the column, so it lives on the row, not the h2 */
 .proj-head {
@@ -1657,8 +1707,6 @@ html:not(.js) .rail-arrow { display: none; }
 
 @media (max-width: 700px) {
   .rail-arrow { width: 34px; height: 34px; }
-  .rail-prev { left: -16px; }
-  .rail-next { right: -16px; }
   .rail-arrow svg { width: 17px; height: 17px; }
 }
 
@@ -1693,6 +1741,67 @@ html:not(.js) .rail-arrow { display: none; }
 }
 .hero::after { display: none; }
 
+/* The hero film: the pipeline loop as the bottom layer. Everything the hero
+   already had (ribbons, scrim, ring drawing, name) paints above it. Held to
+   .42 so it reads as the room the drawing sits in, not as a second subject,
+   and masked at the top and foot so its edges never cut against the page. */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  z-index: 0;
+  opacity: 0.36;
+  pointer-events: none;
+  /* blurred on purpose: the film carries its own tiles and titles, and sharp
+     they read as a second, ghosted set of the drawing behind the first one.
+     Softened, it is the light the drawing sits in. */
+  filter: saturate(0.9) brightness(0.92) blur(12px);
+  transition: opacity 0.9s ease;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%,
+    #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%,
+    #000 88%, transparent 100%);
+}
+.hero.no-film .hero-bg { display: none; }
+
+/* ------------------------------------------------------------------ film hero
+   His direction on 16 Dec: the film is the picture, the drawing is out. One
+   class on <html> does it - remove .film-hero and the ring, the seven tiles,
+   their connectors and the ribbon field all come back exactly as they were.
+   Nothing below is deleted: the markup, the wire builder and the node
+   animations are all still in the page. */
+.film-hero .hero-ribbons,
+.film-hero .hero-draw,
+.film-hero .hero-wires,
+.film-hero .hero-frame::after { display: none; }
+/* The film is the picture, so it keeps its own light; the scrim is only there
+   to hold the type column off the film's bright lower band. It is a band, not
+   an oval, so the film still reads full width at the top and bottom. */
+.film-hero .hero-scrim {
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0) 6%,
+    rgba(0, 0, 0, 0.3) 22%,
+    rgba(0, 0, 0, 0.44) 38%,
+    rgba(0, 0, 0, 0.5) 58%,
+    rgba(0, 0, 0, 0.66) 74%,
+    rgba(0, 0, 0, 0.7) 83%,
+    rgba(0, 0, 0, 0.42) 93%,
+    rgba(0, 0, 0, 0) 100%);
+}
+.film-hero .hero-bg {
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%,
+    #000 90%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 8%,
+    #000 90%, transparent 100%);
+}
+@media (max-width: 699px) { .hero-bg { opacity: 0.38; filter: saturate(0.9) brightness(0.94) blur(10px); } }
+@media (prefers-reduced-motion: reduce) { .hero-bg { display: none; } }
+
 /* Ribbons: four wide blurred curves in muted orange, blue and violet on their
    own layer. The drift is a slow 16px sway, so a band never travels across the
    type; the scrim over the text column keeps the words winning against them. */
@@ -1710,10 +1819,10 @@ html:not(.js) .rail-arrow { display: none; }
   mask-image: linear-gradient(180deg, transparent 0%, #000 12%,
     #000 88%, transparent 100%);
 }
-.rb-drift { animation: rb-drift 34s ease-in-out infinite alternate; }
+.rb-drift { animation: rb-drift 52s ease-in-out infinite alternate; }
 @keyframes rb-drift {
-  from { transform: translate3d(-16px, -7px, 0); }
-  to   { transform: translate3d(16px, 7px, 0); }
+  from { transform: translate3d(-8px, -4px, 0); }
+  to   { transform: translate3d(8px, 4px, 0); }
 }
 .hero-scrim {
   position: absolute;
@@ -1731,6 +1840,8 @@ html:not(.js) .rail-arrow { display: none; }
   z-index: 2;
   width: 100%;
   min-height: clamp(540px, 71vh, 700px);
+  max-width: 1280px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1743,7 +1854,7 @@ html:not(.js) .rail-arrow { display: none; }
 }
 .hero-draw .node {
   position: absolute;
-  left: calc(50% + var(--cx) * (50% - 80px));
+  left: calc(50% + var(--cx) * (50% - 58px));
   top: calc(50% + var(--cy) * (50% - 58px));
   transform: translate(-50%, calc(-50% + 8px));
 }
@@ -1837,21 +1948,33 @@ html:not(.js) .rail-arrow { display: none; }
   white-space: nowrap;
 }
 .node.on .node-tile {
-  border-color: var(--lit, #6EE7A8);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -7px 14px rgba(0, 0, 0, 0.5),
-    0 0 20px -8px var(--lit, #6EE7A8);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+/* the arrival: one ring that expands and fades, not a lit border */
+.node-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--tile) * 0.31);
+  border: 1.5px solid var(--lit, #6EE7A8);
+  opacity: 0;
+  pointer-events: none;
+}
+.node.pop .node-ring {
+  animation: ring-out 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes ring-out {
+  0% { transform: scale(1); opacity: 0.85; }
+  60% { opacity: 0.35; }
+  100% { transform: scale(1.6); opacity: 0; }
 }
 .node.on .node-mark { opacity: 1; }
 .hero-draw .node.on { opacity: 0.88; }
 
 @keyframes node-pop {
-  0% { transform: scale(0.9); }
-  55% { transform: scale(1.05); }
+  0% { transform: scale(0.96); }
   100% { transform: scale(1); }
 }
-.node.pop .node-tilewrap { animation: node-pop 0.55s cubic-bezier(0.22, 0.7, 0.3, 1.3); }
+.node.pop .node-tilewrap { animation: node-pop 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* the connectors: thick curved arrows, one colour per segment, with a bright
    run that travels the stroke toward the head as the flow moves */
@@ -1936,6 +2059,7 @@ html:not(.js) .rail-arrow { display: none; }
     width: 100%;
   }
   .hero-draw .node { position: static; transform: none; opacity: 0.86; }
+  .node.on .node-tile { border-color: var(--lit, #6EE7A8); }
   .hero-frame .hero-inner { order: 1; max-width: none; padding: 0 12px; }
   .node { gap: 7px; }
   .node-name { font-size: 7.5px; letter-spacing: 0.12em; }

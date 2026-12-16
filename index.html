@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="film-hero">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -64,7 +64,7 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <img class="mark" src="assets/mark.svg" width="24" height="24" alt="Ahmed Elodamy">
+    <span class="mark" aria-label="DevOps"><span class="mark-a">Dev</span><span class="mark-b">Ops</span></span>
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -76,6 +76,9 @@
 
 <main id="main">
   <section class="hero" data-motion="slide" aria-labelledby="hero-title">
+    <video class="hero-bg" autoplay muted loop playsinline preload="metadata"
+           poster="assets/video/poster-1440.jpg" aria-hidden="true" tabindex="-1"
+           disablepictureinpicture></video>
     <svg class="hero-ribbons" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>
         <filter id="rb-blur" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur stdDeviation="19"/></filter>
@@ -109,43 +112,43 @@
     <div class="hero-frame">
       <div class="hero-draw" aria-hidden="true">
       <div class="node" style="--cx:-1;--cy:0;--brand:#2088FF">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark node-mark--fit" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><use href="#m-gha"/></svg></span>
         </span>
         <span class="node-name">GitHub Actions</span>
       </div>
       <div class="node" style="--cx:-0.6235;--cy:-0.7818;--brand:#2496ED">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark node-mark--fit" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><use href="#m-docker"/></svg></span>
         </span>
         <span class="node-name">Docker</span>
       </div>
       <div class="node" style="--cx:0.2225;--cy:-0.9749;--brand:#A177E8">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#m-terraform"/></svg></span>
         </span>
         <span class="node-name">Terraform</span>
       </div>
       <div class="node" style="--cx:0.9009;--cy:-0.434;--brand:#EF7B4D">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark node-mark--fit" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><use href="#m-argo"/></svg></span>
         </span>
         <span class="node-name">Argo CD</span>
       </div>
       <div class="node" style="--cx:0.9009;--cy:0.434;--brand:#FF9900">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark node-mark--wide" viewBox="0 0 304 182" aria-hidden="true" focusable="false"><use href="#m-aws"/></svg></span>
         </span>
         <span class="node-name">AWS</span>
       </div>
       <div class="node" style="--cx:0.2225;--cy:0.9749;--brand:#E6522C">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#m-prometheus"/></svg></span>
         </span>
         <span class="node-name">Monitoring</span>
       </div>
       <div class="node" style="--cx:-0.6235;--cy:0.7818;--brand:#6EE7A8">
-        <span class="node-tilewrap">
+        <span class="node-tilewrap"><span class="node-ring" aria-hidden="true"></span>
           <span class="node-tile"><svg class="node-mark node-mark--line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bot"/></svg></span>
         </span>
         <span class="node-name">AI Agent</span>
@@ -208,6 +211,16 @@
     </ol>
 
     <div class="proj-rail">
+      <div class="rail-nav">
+        <button class="rail-arrow rail-prev" type="button" aria-controls="proj-track"
+                aria-label="Previous project" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg>
+        </button>
+        <button class="rail-arrow rail-next" type="button" aria-controls="proj-track"
+                aria-label="Next project">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
+        </button>
+      </div>
       <div class="proj-track" id="proj-track" tabindex="0" role="group"
            aria-label="Projects, one card at a time">
         <article class="card reveal" id="p1">
@@ -560,14 +573,6 @@
         <a class="card-diagram" href="diagrams/cloud-infrastructure.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
         </article>
       </div>
-      <button class="rail-arrow rail-prev" type="button" aria-controls="proj-track"
-              aria-label="Previous project" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg>
-      </button>
-      <button class="rail-arrow rail-next" type="button" aria-controls="proj-track"
-              aria-label="Next project">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
-      </button>
     </div>
   </section>
 
@@ -767,6 +772,9 @@
      (Terraform to Argo CD) goes around the outside of the composition instead of
      across the name. */
   (function () {
+    /* .film-hero on <html> takes the drawing out of the page; the whole frame
+       below stays intact and comes back the moment that class is removed. */
+    if (document.documentElement.classList.contains('film-hero')) return;
     var hero = document.querySelector('.hero');
     var frame = hero && hero.querySelector('.hero-frame');
     var wires = hero && hero.querySelector('.hero-wires');
@@ -788,7 +796,7 @@
     };
     var land = function (el) {
       el.classList.add('on', 'pop');
-      setTimeout(function () { el.classList.remove('pop'); }, 620);
+      setTimeout(function () { el.classList.remove('pop'); }, 900);
     };
 
     var build = function () {
@@ -808,7 +816,7 @@
       var maxR = 0, minL = W;
       for (var k = 0; k < t.length; k++) { if (t[k].right > maxR) maxR = t[k].right; if (t[k].left < minL) minL = t[k].left; }
       var ring = !(window.matchMedia && window.matchMedia('(max-width: 859px)').matches);
-      var ox = W / 2, oy = H / 2, rx = Math.max(80, W / 2 - 80), ry = Math.max(60, H / 2 - 58);
+      var ox = W / 2, oy = H / 2, rx = Math.max(80, W / 2 - 58), ry = Math.max(60, H / 2 - 58);
       var speed = function (ang) {
         var s = Math.sin(ang), c2 = Math.cos(ang);
         return Math.sqrt(rx * s * rx * s + ry * c2 * ry * c2);
@@ -938,9 +946,37 @@
     var offsetOf = function (i) { return cards[i].offsetLeft - track.offsetLeft; };
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var goTo = function (i) {
+    /* A click on the index has to land him on the card, not just move the rail:
+       the rail can be entirely below the fold when he clicks, so the row scrolls
+       horizontally AND the card is brought into the viewport. Short cards are
+       centred in the window, tall ones are pinned near the top so their head is
+       readable. The arrows only move the rail - they are already in view. */
+    /* Document offset from layout, not from getBoundingClientRect: an
+       un-revealed card still carries its entry transform, so a rect measured
+       before the animation would land the scroll 16px short. */
+    var docTop = function (el) {
+      var y = 0;
+      while (el) { y += el.offsetTop; el = el.offsetParent; }
+      return y;
+    };
+
+    var reveal = function (card) {
+      var pad = 28;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var h = card.offsetHeight;
+      var top = docTop(card);
+      var fits = h <= vh - pad * 2;
+      var y = Math.round(fits ? top - (vh - h) / 2 : top - pad);
+      if (Math.abs(y - window.pageYOffset) < 4) return;
+      window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+    };
+
+    var goTo = function (i, bring) {
       if (i < 0 || i > last) return;
-      track.scrollTo({ left: offsetOf(i), behavior: still ? 'auto' : 'smooth' });
+      var card = cards[i];
+      var centred = offsetOf(i) - Math.max(0, (track.clientWidth - card.offsetWidth) / 2);
+      track.scrollTo({ left: centred, behavior: still ? 'auto' : 'smooth' });
+      if (bring) reveal(card);
     };
 
     var nearest = function () {
@@ -975,7 +1011,7 @@
       jumps[q].addEventListener('click', function (e) {
         var id = this.getAttribute('href').slice(1);
         for (var i = 0; i <= last; i++) {
-          if (cards[i].id === id) { e.preventDefault(); goTo(i); return; }
+          if (cards[i].id === id) { e.preventDefault(); goTo(i, true); return; }
         }
       });
     }
@@ -1040,6 +1076,55 @@
   function centre() { tx = 0; ty = 0; kick(); }
   document.addEventListener('pointerout', function (e) { if (!e.relatedTarget) centre(); });
   window.addEventListener('blur', centre);
+})();
+</script>
+
+<script>
+/* The hero film. A muted 18s loop sits under the whole hero as its bottom
+   layer: under the ribbon field, under the scrim, under the ring drawing and
+   under the name. Three rules keep it cheap and keep it honest:
+     - one file per breakpoint, and webm only when the browser can decode it;
+     - nothing is fetched at all if the browser says it will refuse to autoplay,
+       or if the visitor asked for reduced motion;
+     - if play() still fails, the layer is hidden and the hero is exactly what
+       it was before the film existed. */
+(function () {
+  var hero = document.querySelector('.hero');
+  var v = document.querySelector('.hero-bg');
+  if (!hero || !v) return;
+
+  function drop() { hero.classList.add('no-film'); if (v) v.removeAttribute('src'); }
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { drop(); return; }
+  try {
+    if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('mediaelement') === 'disallowed') { drop(); return; }
+  } catch (e) {}
+
+  var small = window.matchMedia('(max-width: 699px)').matches;
+  var base = small ? 'assets/video/hero-390' : 'assets/video/hero-1440';
+  var webm = v.canPlayType('video/webm; codecs="vp9"');
+  v.poster = base + '.jpg';
+  v.src = base + (webm ? '.webm' : '.mp4');
+
+  function play() {
+    var p = v.play();
+    if (p && p.catch) p.catch(drop);
+  }
+  if (v.readyState >= 2) play(); else v.addEventListener('loadeddata', play, { once: true });
+
+  /* stop decoding while the hero is off screen or the tab is hidden */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (rows) {
+      rows.forEach(function (r) {
+        if (hero.classList.contains('no-film')) return;
+        if (r.isIntersecting) play(); else v.pause();
+      });
+    }, { threshold: 0.02 }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (hero.classList.contains('no-film')) return;
+    if (document.hidden) v.pause(); else play();
+  });
 })();
 </script>
 
