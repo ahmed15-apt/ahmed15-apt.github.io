@@ -1,0 +1,1150 @@
+/* Ahmed Ibrahim Elodamy — portfolio. Static, no dependencies. */
+
+:root {
+  --bg: #0a0c10;
+  --surface: #10141b;
+  --surface-2: #141a22;
+  --line: #232b36;
+  --line-soft: #1b222b;
+  --text: #e9eff5;
+  --muted: #a3b1bf;
+  --dim: #8b9aa9;
+  --accent: #6ee7a8;
+  --accent-ink: #07120c;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a {
+  color: var(--text);
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  font-weight: 600;
+  z-index: 10;
+}
+.skip:focus { left: 12px; top: 12px; }
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(10, 12, 16, 0.92);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 62px;
+  flex-wrap: wrap;
+}
+
+.mark {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 8px;
+  letter-spacing: 0.06em;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 18px;
+  margin-right: auto;
+  font-size: 14px;
+}
+
+.topbar nav a { color: var(--muted); text-decoration: none; }
+.topbar nav a:hover { color: var(--text); }
+
+.pill {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  border: 1px solid #2b4a3a;
+  background: #0f1b15;
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(110, 231, 168, 0.15);
+  flex: none;
+  animation: dot-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(110, 231, 168, 0.16); }
+  50% { box-shadow: 0 0 0 6px rgba(110, 231, 168, 0); }
+}
+
+/* ---------- hero ---------- */
+
+/* The hero is a full-bleed stage: the aurora fills it, .wrap holds the text. */
+.hero {
+  padding: 72px 0 84px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero .wrap { position: relative; z-index: 2; }
+
+/* Scrim: the ribbon bloom and the object glows are bright enough to sit under a
+   line of type. A soft ellipse of page colour keeps the type winning without
+   flattening the field, which still shows at full strength toward the edges. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 31% 8.5% at 50% 81%,
+      rgba(10, 12, 16, 0.82) 0%,
+      rgba(10, 12, 16, 0.74) 55%,
+      rgba(10, 12, 16, 0) 100%),
+    radial-gradient(ellipse 64% 76% at 50% 50%,
+      rgba(10, 12, 16, 0.62) 0%,
+      rgba(10, 12, 16, 0.58) 46%,
+      rgba(10, 12, 16, 0.34) 70%,
+      rgba(10, 12, 16, 0) 88%);
+}
+
+/* centred hero column */
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.hero .eyebrow { margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.05rem, 5.1vw, 3.6rem); margin: 0 0 20px; }
+.hero .lede { max-width: 46ch; margin: 0 auto 14px; font-size: 18px; }
+.hero .place { margin: 0 0 26px; color: var(--dim); }
+.hero .actions { justify-content: center; }
+.hero .btn-primary { border-radius: 999px; padding: 14px 30px; font-weight: 600; }
+.hero .stack {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a8b6c4;
+}
+
+/* ---------- floating wireframe objects ----------
+   Nine dotted wireframes of tools he actually runs, on three depths. Every edge
+   is a row of dots: stroke-dasharray 1 4.5 with a round cap. The dots travel by
+   animating stroke-dashoffset (a paint-only property), the shapes drift on
+   14-24s cycles, four of them rotate slowly, and each one breathes on its own
+   offset so they never pulse together. Only transform, opacity and
+   stroke-dashoffset are animated. Decorative: aria-hidden, no pointer events. */
+
+.objects {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.obj {
+  position: absolute;
+  display: block;
+  color: var(--accent);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+
+.obj svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+}
+
+.obj .l,
+.obj .lf {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.near { opacity: 0.2; }
+.mid { opacity: 0.14; }
+.far { opacity: 0.095; }
+
+.near .l { stroke-width: 1.3; stroke-dasharray: 1 4.5; }
+.near .lf { stroke-width: 0.9; stroke-dasharray: 1 4.5; }
+.mid .l { stroke-width: 1.05; stroke-dasharray: 1 5.5; }
+.mid .lf { stroke-width: 0.8; stroke-dasharray: 1 5.5; }
+.far .l { stroke-width: 0.85; stroke-dasharray: 1 7; }
+.far .lf { stroke-width: 0.7; stroke-dasharray: 1 7; }
+
+.o-k8s { width: 200px; left: 2%; top: 34%; animation-name: drift-a, breathe, dots, spin 52s linear infinite; animation-duration: 18s, 7.5s, 3.2s; animation-delay: 0s, -1.1s, 0s; }
+.o-rack-a { width: 108px; left: 1%; top: 1%; animation-name: drift-a, breathe, dots; animation-duration: 17s, 7.5s, 3.9s; animation-delay: 0s, -1.4s, 0s; }
+.o-rack-b { width: 96px; right: 16%; top: -13%; animation-name: drift-a, breathe, dots; animation-duration: 15s, 7.5s, 4.6s; animation-delay: 0s, -2.9s, 0s; animation-direction: normal, normal, reverse; }
+.o-bot { width: 116px; left: 4%; bottom: 16%; animation-name: drift-a, breathe, dots; animation-duration: 22s, 7.5s, 3.8s; animation-delay: 0s, -3.4s, 0s; animation-direction: normal, normal, reverse; }
+.o-terraform { width: 150px; right: 4%; top: 30%; animation-name: drift-a, breathe, dots, spin 44s linear infinite; animation-duration: 16s, 7.5s, 2.8s; animation-delay: 0s, -2.2s, 0s; }
+.o-git { width: 116px; right: 9%; bottom: 11%; animation-name: drift-a, breathe, dots, spin 60s linear infinite; animation-duration: 24s, 7.5s, 4.2s; animation-delay: 0s, -5.0s, 0s; animation-direction: normal, normal, reverse; }
+.o-flame { width: 92px; left: 19%; top: 3%; animation-name: drift-a, breathe, dots; animation-duration: 20s, 7.5s, 3.4s; animation-delay: 0s, -0.7s, 0s; }
+.o-docker { width: 128px; right: 7%; bottom: -2%; animation-name: drift-a, breathe, dots; animation-duration: 21s, 7.5s, 3.0s; animation-delay: 0s, -4.1s, 0s; }
+.o-argo { width: 124px; right: 2%; top: 52%; animation-name: drift-a, breathe, dots, spin 40s linear infinite; animation-duration: 14s, 7.5s, 2.6s; animation-delay: 0s, -1.8s, 0s; animation-direction: normal, normal, reverse; }
+.o-vault { width: 124px; left: 12%; bottom: -8%; animation-name: drift-a, breathe, dots; animation-duration: 19s, 7.5s, 3.6s; animation-delay: 0s, -3.7s, 0s; }
+
+@keyframes drift-a {
+  from { transform: translate3d(-10px, 8px, 0) rotate(-3deg); }
+  to { transform: translate3d(12px, -10px, 0) rotate(4deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes dots {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+}
+
+/* Slow aurora: three pre-blurred radial gradients on their own layer,
+   animated with transform only. No filter, no layout, clipped by the hero. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora .blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+  animation: drift 24s ease-in-out infinite alternate;
+  background: radial-gradient(closest-side,
+    rgba(110, 231, 168, 0.17), rgba(110, 231, 168, 0.075) 42%,
+    rgba(24, 96, 78, 0.045) 66%, rgba(10, 12, 16, 0) 84%);
+}
+
+.aurora .b1 {
+  width: 62vmax;
+  height: 62vmax;
+  max-width: 900px;
+  max-height: 900px;
+  left: 40%;
+  top: -58%;
+  animation-duration: 21s;
+  background: radial-gradient(closest-side,
+    rgba(110, 231, 168, 0.3), rgba(110, 231, 168, 0.13) 38%,
+    rgba(24, 120, 92, 0.055) 64%, rgba(10, 12, 16, 0) 84%);
+}
+
+.aurora .b2 {
+  width: 112vmax;
+  height: 48vmax;
+  max-width: 1560px;
+  max-height: 620px;
+  left: -8%;
+  bottom: -48%;
+  animation-duration: 29s;
+  animation-delay: -7s;
+  background: radial-gradient(closest-side,
+    rgba(38, 168, 138, 0.22), rgba(30, 120, 100, 0.09) 44%,
+    rgba(14, 60, 54, 0.045) 70%, rgba(10, 12, 16, 0) 86%);
+}
+
+.aurora .b3 {
+  width: 44vmax;
+  height: 44vmax;
+  max-width: 640px;
+  max-height: 640px;
+  left: -14%;
+  top: 0;
+  animation-duration: 25s;
+  animation-delay: -15s;
+  background: radial-gradient(closest-side,
+    rgba(110, 231, 168, 0.12), rgba(60, 160, 120, 0.055) 46%,
+    rgba(14, 60, 54, 0.022) 70%, rgba(10, 12, 16, 0) 84%);
+}
+
+  to { transform: translate3d(-24px, -24px, 0); }
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-size: clamp(2rem, 6.4vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  font-weight: 650;
+}
+
+/* The headline is split into word spans in the HTML, so the reveal needs no
+   DOM surgery at load. inline-block keeps wrapping and height identical with
+   JavaScript off; only opacity and transform are animated. */
+h1 .w { display: inline-block; }
+
+.stack {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.lede {
+  max-width: 62ch;
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #cfdae6;
+}
+
+.place {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--dim);
+  margin: 0 0 30px;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  display: inline-block;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  font-size: 15px;
+  font-weight: 550;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.btn:hover { border-color: #3a4756; color: var(--text); background: var(--surface-2); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-primary:hover { background: #8af0bb; border-color: #8af0bb; color: var(--accent-ink); }
+
+/* ---------- sections ---------- */
+
+.section { padding: 44px 20px 8px; }
+
+h2 {
+  font-size: 13px;
+  font-family: var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 600;
+  margin: 0 0 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.section-note { color: var(--muted); font-size: 15px; margin: 18px 0 0; }
+
+/* ---------- project cards ---------- */
+
+.card {
+  margin-top: 22px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 22px;
+  position: relative;
+}
+
+/* keeps the card's own content above the glow layer */
+.card > * { position: relative; z-index: 1; }
+
+/* Cursor glow: one gradient layer per card, centred on --mx/--my, which the
+   pointermove handler writes at most once per frame. No layout, no reflow. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(110, 231, 168, 0.1), rgba(110, 231, 168, 0.035) 45%, transparent 72%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::before,
+  .card:focus-within::before { opacity: 1; }
+}
+
+.card-kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 0 0 8px;
+}
+
+.card h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { color: var(--accent); }
+
+.card p { color: #c8d4e0; margin: 0 0 14px; font-size: 15.5px; }
+
+/* project figures: value over label, straight from the repo */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+  gap: 12px 16px;
+  margin: 0 0 18px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+}
+
+.stat dt {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat .word {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* thin bar under every figure: length carries the value where a shared scale
+   exists in the card, full length where the value is an identifier */
+.stat .bar {
+  display: block;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #1b222b;
+  overflow: hidden;
+}
+
+.stat .bar > span {
+  display: block;
+  width: var(--p, 100%);
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(1);
+  background: linear-gradient(90deg, rgba(110, 231, 168, 0.45), var(--accent));
+}
+
+.motion .card.pending .bar > span { transform: scaleX(0); }
+
+.motion .card.in .bar > span {
+  transform: scaleX(1);
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) calc(240ms + var(--i, 0) * 80ms);
+}
+
+.stat .sep {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dim);
+  padding: 0 2px;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.tags li {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 8px;
+  background: #0d1116;
+}
+
+.card-hard { color: var(--dim); }
+
+.link-pending { color: #6f7d8b; font-size: 13px; letter-spacing: 0.04em; }
+
+.card-links { margin: 0; }
+
+.card-links a {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(110, 231, 168, 0.35);
+  padding-bottom: 1px;
+}
+.card-links a:hover { border-bottom-color: var(--accent); }
+
+/* ---------- diagrams ---------- */
+
+.diagram { margin: 0; }
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram figcaption {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--dim);
+  margin-top: 10px;
+  max-width: 40ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.diagram .n rect {
+  fill: var(--surface-2);
+  stroke: #2c3644;
+  stroke-width: 1;
+}
+
+.diagram .n text {
+  font-family: var(--mono);
+  font-size: 11px;
+  fill: #d3dee9;
+  text-anchor: middle;
+}
+
+.diagram .group {
+  fill: none;
+  stroke: #33404f;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.diagram .a {
+  stroke: #4a5a6b;
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.diagram .lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  fill: #8b9aa9;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- skills ---------- */
+
+.skills {
+  display: grid;
+  gap: 26px;
+  grid-template-columns: 1fr;
+  margin-top: 22px;
+}
+
+.skills h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.skills ul { list-style: none; margin: 0; padding: 0; }
+
+.skills li {
+  font-size: 14.5px;
+  color: var(--muted);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.skills li:last-child { border-bottom: 0; }
+
+.certs {
+  margin: 26px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  border-left: 2px solid #2b4a3a;
+  padding: 2px 0 2px 14px;
+}
+
+.certs strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* ---------- verified credentials ---------- */
+
+.creds { margin-top: 30px; }
+
+.creds-label {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+/* one card per credential, wide enough for the badge name to stay legible;
+   the row wraps on narrow screens instead of shrinking the cards */
+.creds-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.creds-strip li { display: flex; }
+
+.cred {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 94px;
+  padding: 11px;
+  border: 1px solid #2b4a3a;
+  border-radius: 8px;
+  background: #0f1b15;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cred:hover {
+  border-color: var(--accent);
+  background: #12261c;
+  text-decoration: none;
+}
+
+.cred-iss {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7f9c8e;
+}
+
+.cred-name {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+/* ---------- contact ---------- */
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+}
+
+.contact-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.contact-list .k {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+  width: 76px;
+  flex: none;
+}
+
+.contact-list a { font-size: 16px; }
+
+/* ---------- footer ---------- */
+
+.foot {
+  margin-top: 56px;
+  padding: 26px 20px 48px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.foot p { margin: 0; }
+
+/* ---------- motion ---------- */
+
+.reveal.pending { opacity: 0; translate: 0 14px; }
+
+.reveal.in {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.5s ease, translate 0.5s ease;
+}
+
+/* cards enter 80ms apart; the delay is per property so the hover lift stays
+   immediate on every card */
+.card.in {
+  transition: opacity 0.5s ease calc(var(--i, 0) * 80ms),
+              translate 0.5s ease calc(var(--i, 0) * 80ms),
+              transform 0.18s ease,
+              border-color 0.18s ease;
+}
+
+/* headline: word by word, 60ms apart, on load */
+
+.motion h1 .w {
+  animation: word-in 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(90ms + var(--i, 0) * 60ms);
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* stack tags and skill rows stagger in behind their card or section */
+
+.motion .tags li,
+.motion .skills li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.motion .tags li { transition-delay: calc(160ms + var(--i, 0) * 30ms); }
+.motion .skills li { transition-delay: calc(120ms + var(--i, 0) * 40ms); }
+
+.card.in .tags li,
+.skills.in li { opacity: 1; transform: none; }
+
+/* the lift rides on translate so transform stays free for the pointer tilt */
+.card:hover,
+.card:focus-within {
+  translate: 0 -2px;
+  border-color: #3a4756;
+}
+
+.card:hover h3 a,
+.card:focus-within h3 a { color: var(--accent); }
+
+/* diagrams assemble once: connector lines draw themselves in */
+
+.diagram .a { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+.card.pending .diagram .a { stroke-dashoffset: 1; }
+
+.card.in .diagram .a {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s ease-out calc(var(--i, 0) * 80ms + 0.2s);
+}
+.card.in .diagram .a:nth-of-type(2) { transition-delay: calc(var(--i, 0) * 80ms + 0.34s); }
+.card.in .diagram .a:nth-of-type(3) { transition-delay: calc(var(--i, 0) * 80ms + 0.48s); }
+
+/* ---------- pointer response ----------
+   One listener writes --mx/--my (-1..1, viewport centre = 0) on :root; every
+   effect below reads them. Fine pointers only, so phones stay static. */
+
+@media (hover: hover) and (pointer: fine) {
+  .par .aurora .b1 { translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 10px); }
+  .par .aurora .b2 { translate: calc(var(--mx, 0) * -18px) calc(var(--my, 0) * -12px); }
+  .par .aurora .b3 { translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * -8px); }
+
+  .par .hero h1 { translate: calc(var(--mx, 0) * -4px) calc(var(--my, 0) * -3px); }
+  .par .hero .lede { translate: calc(var(--mx, 0) * 3px) calc(var(--my, 0) * 2px); }
+
+  .par .tags li { translate: calc(var(--mx, 0) * 3px) calc(var(--my, 0) * 2px); }
+
+  .par #projects { perspective: 1200px; }
+
+  .par .card {
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--my, 0) * 2.5deg)) rotateY(calc(var(--mx, 0) * 2.5deg));
+  }
+}
+
+
+/* ---------- flowing ribbon field ----------
+   A few thick ribbons on long S-curves, entering and leaving the frame. Each is
+   the same path stacked at widening widths and falling opacity for the bloom
+   (no filters), with dots as texture on top and a short white-hot segment that
+   runs the length of the ribbon so the light moves. Background furniture:
+   behind the content, paint only, no canvas, no library. */
+
+.field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+.field-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.field .bloom { fill: none; stroke-linecap: round; }
+
+
+}
+
+.field .strand {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 11;
+  opacity: 0.14;
+  animation-name: strand-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.field .hot {
+  fill: none;
+  stroke: #f4f8ff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 120 1600;
+  opacity: 0.062;
+  animation-name: strand-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.field .hot-halo {
+  fill: none;
+  stroke: #cfe3ff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 120 1600;
+  opacity: 0.036;
+  animation-name: strand-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ---------- project flow ----------
+   The three edges of the delivery path in the order the user confirmed:
+   the agent feeds GCP, AWS feeds the rack, the rack feeds the cluster. Dots, not solid lines,
+   coloured from the object they leave and fading into the object they enter, with
+   one pulse per edge travelling in the flow direction. Three path sets, one per
+   breakpoint, each measured against the rendered object centres. */
+
+.flow { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.flow-d { display: block; }
+
+.flow path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.flow .t-body { stroke-width: 2.6; fill: none; stroke-linecap: round; opacity: 0.62; vector-effect: non-scaling-stroke; }
+.flow .t-glow { stroke-width: 6.5; fill: none; stroke-linecap: round; opacity: 0.17; vector-effect: non-scaling-stroke; }
+.flow .t-shadow { stroke-width: 5.6; fill: none; stroke-linecap: round; opacity: 0.5; vector-effect: non-scaling-stroke; }
+.flow .t-core { stroke: #ffffff; stroke-width: 0.9; fill: none; stroke-linecap: round; opacity: 0.3; vector-effect: non-scaling-stroke; }
+.flow .pulse {
+  stroke-width: 2.4;
+  stroke-dasharray: 16 460;
+  opacity: 1;
+  animation: edge-pulse 7s linear infinite;
+}
+
+@keyframes edge-pulse {
+  from { stroke-dashoffset: 473; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 1099px) {
+  /* the stack line is long relative to the viewport here and runs under the
+     corner objects; tightening it keeps it clear of both */
+  .hero .stack { font-size: 10px; letter-spacing: 0.12em; }
+}
+
+@media (max-width: 1099px) {
+  .flow-d { display: none; }
+  .flow-t { display: block; }
+}
+
+@media (max-width: 699px) {
+  .flow-t { display: none; }
+  .flow-m { display: block; }
+}
+
+/* ---------- diagram captions and edge labels ----------
+   Small uppercase chips, same treatment as the stack line: they annotate the
+   field without competing with the hero type. */
+
+.field .cap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  padding: 0 5px;
+  background: #0a0c10;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7e8d9c;
+  white-space: nowrap;
+}
+
+.elabels { position: absolute; inset: 0; display: none; }
+.elabels span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #0a0c10;
+  border: 1px solid rgba(190, 210, 235, 0.14);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+  font-size: 8.5px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #77869a;
+  white-space: nowrap;
+}
+.elabels-d { display: block; }
+@media (max-width: 1099px) { .elabels-d { display: none; } .elabels-t { display: block; } }
+@media (max-width: 699px) { .elabels-t { display: none; } }
+
+@keyframes strand-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1720; }
+}
+
+@media (max-width: 900px) {
+  .field .strand { stroke-width: 2; stroke-dasharray: 0.1 13; opacity: 0.2; }
+  .field .hot { stroke-width: 1.5; opacity: 0.1; }
+}
+
+
+/* ---------- rendered objects ----------
+   Two real renders (Kubernetes and the agent) sitting in the ribbon field. Local
+   assets, no third-party request. Each has a green-tinted glow behind it so it
+   sits in the light rather than on top of it, and a very slow float. */
+
+.field .shot {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(190, 210, 235, 0.13);
+  border-radius: 12px;
+  padding: 6px;
+  pointer-events: none;
+  animation: float 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.field .shot img { display: block; width: 100%; height: auto; }
+.field .shot-gcp img { opacity: 0.92; }
+
+.field .shot::before {
+  content: "";
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(110, 231, 168, 0.16), rgba(110, 231, 168, 0.05) 55%, rgba(10, 12, 16, 0) 78%);
+  z-index: -1;
+}
+
+.shot-k8s { width: 150px; left: 3%; top: 4%; }
+.shot-servers { width: 128px; left: 5%; bottom: 3%; animation-duration: 29s; animation-delay: -6s; }
+.shot-aws { width: 132px; right: 4%; top: 5%; animation-duration: 24s; animation-delay: -13s; }
+.shot-gcp { width: 128px; right: 6%; top: 42%; animation-duration: 27s; animation-delay: -4s; }
+.shot-agent { width: 130px; right: 5%; bottom: 3%; animation-duration: 31s; animation-delay: -9s; }
+
+@keyframes float {
+  from { transform: translate(-5px, 6px) rotate(-2.5deg); }
+  to { transform: translate(7px, -7px) rotate(2.5deg); }
+}
+
+@media (max-width: 900px) {
+  .shot-k8s { width: 96px; left: 2%; top: 2%; }
+  .shot-servers { width: 78px; left: 2%; bottom: 1%; }
+  .shot-aws { width: 88px; right: 2%; top: 2%; }
+  .shot-gcp { width: 82px; right: 2%; top: 46%; }
+  .shot-agent { width: 86px; right: 2%; bottom: 1%; }
+}
+
+/* ---------- wider screens ---------- */
+
+@media (min-width: 860px) {
+  .hero { padding: 104px 0 132px; }
+  .section { padding: 56px 20px 8px; }
+  .card {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    padding: 26px 28px;
+    gap: 32px;
+  }
+  .diagram { border-left: 1px solid var(--line-soft); padding-left: 26px; }
+  .diagram figcaption { max-width: none; }
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+}
+
+@media (max-width: 700px) {
+  .hero-inner { padding: 0 22px; }
+  .hero h1 { font-size: clamp(1.85rem, 8.2vw, 2.6rem); }
+  .hero .lede { font-size: 16.5px; }
+  .hero .stack { font-size: 10.5px; letter-spacing: 0.12em; line-height: 1.9; }
+  .o-k8s { width: 112px; left: -16px; top: 4px; }
+  .o-cloud { width: 148px; right: -28px; top: -10px; }
+  .o-bot { width: 82px; left: 6px; bottom: 4px; }
+  .o-terraform { width: 90px; right: 2px; bottom: 14px; }
+  .o-git, .o-flame, .o-docker, .o-vault, .o-argo { display: none; }
+  .obj .l, .obj .lf { stroke-dasharray: 1 8; }
+}
+
+@media (max-width: 700px) {
+  /* more room under the stack line so the corner objects clear it */
+  .hero { padding-bottom: 120px; }
+}
+
+@media (max-width: 700px) {
+  .field .cap { font-size: 8px; letter-spacing: 0.1em; }
+}
+
+@media (max-width: 520px) {
+  .topbar nav { gap: 14px; font-size: 13px; }
+  .hero { padding-top: 48px; }
+  .card { padding: 18px; }
+  .creds-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cred-name { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .flow .pulse { opacity: 0 !important; }
+  .reveal.pending { opacity: 1 !important; translate: none !important; }
+  .motion h1 .w { opacity: 1 !important; transform: none !important; }
+  .motion .tags li,
+  .motion .skills li { opacity: 1 !important; transform: none !important; }
+  .motion .bar > span { transform: none !important; }
+  .card::before { display: none !important; }
+  .par .aurora .blob,
+  .par .hero h1,
+  .par .hero .lede,
+  .par .tags li { translate: none !important; }
+  .par .card { transform: none !important; }
+  .card.pending .diagram .a,
+  .diagram .a { stroke-dashoffset: 0 !important; }
+  .card:hover,
+  .card:focus-within { translate: none !important; transform: none !important; }
+}
