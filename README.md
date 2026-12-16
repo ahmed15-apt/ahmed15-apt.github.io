@@ -45,14 +45,14 @@ selected.
 
 ## Editing content
 
-- Projects live in the four `<article class="card">` blocks inside
+- Projects live in the seven `<article class="card">` blocks inside
   `.proj-track` in `index.html`. The track is one horizontal row: each card is
   `flex: 0 0 100%` with `scroll-snap-align: center`, so one card fills the row
   and a swipe, a trackpad gesture or the side arrows move one card at a time.
-  The `.rail-arrow` buttons and the `01 / 04` counter are driven by the rail
+  The `.rail-arrow` buttons and the `01 / 07` counter are driven by the rail
   block in the page script (the counter lives on the `PROJECTS` heading line,
   right-aligned, not under the row); the project index above jumps the row to a card
-  instead of scrolling the page. To add a fifth project, copy a card and one
+  instead of scrolling the page. To add an eighth project, copy a card and one
   `.proj-index` line: the arrows and the counter read the card count.
 - Each card carries an "Open the interactive diagram" link to its page under
   `diagrams/`, which is the only route to those pages now that the gallery

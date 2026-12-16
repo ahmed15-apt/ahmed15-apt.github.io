@@ -199,7 +199,7 @@
     <article class="panel panel-index">
     <div class="proj-head">
       <h2 id="projects-title" class="panel-title">Projects</h2>
-      <p class="rail-count" aria-hidden="true"><b class="rail-pos">01</b><span class="rail-total"> / 06</span></p>
+      <p class="rail-count" aria-hidden="true"><b class="rail-pos">01</b><span class="rail-total"> / 07</span></p>
     </div>
     <p class="section-note panel-note">Real builds, drawn from their actual topology rather than decoration. Repositories are linked where they are public.</p>
 
@@ -210,6 +210,7 @@
       <li><a href="#p4"><span class="no">04</span><span class="nm">Automated Nexus Repository &amp; Private Registry</span><span class="ar" aria-hidden="true">→</span></a></li>
       <li><a href="#p5"><span class="no">05</span><span class="nm">Platform Engineering Agent</span><span class="ar" aria-hidden="true">→</span></a></li>
       <li><a href="#p6"><span class="no">06</span><span class="nm">Cloud Infrastructure — AWS platform in Terraform</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="#p7"><span class="no">07</span><span class="nm">Local Docker Monitoring Demo</span><span class="ar" aria-hidden="true">→</span></a></li>
     </ol>
     </article>
     </div>
@@ -575,6 +576,77 @@
             <figcaption>Plan on a pull request, apply only after a merge to main, and no long-lived AWS keys anywhere.</figcaption>
           </figure>
         <a class="card-diagram" href="diagrams/cloud-infrastructure.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
+        </article>
+        <article class="card reveal" id="p7">
+          <div class="card-body">
+            <p class="card-kicker"><span class="card-no">07</span>Docker · Compose · Observability</p>
+            <h3><a href="https://github.com/ahmed15-apt/local-monitoring-demo" rel="noopener">Local Docker Monitoring Demo</a></h3>
+            <p>
+              Four services in one Compose file on a personal Ubuntu laptop: a small Python app doing fixed
+              synthetic work on <code>/work</code>, cAdvisor reading container stats from the host, Prometheus
+              scraping it every five seconds, and Grafana with its datasource and a four-panel dashboard
+              provisioned from files rather than clicked together. All four ports bind to
+              <code>127.0.0.1</code>, and a throwaway helper sends thirty requests to the app and stops.
+            </p>
+            <p class="card-hard">
+              cAdvisor only sees anything if it runs privileged and mounts <code>/</code>,
+              <code>/var/run</code>, <code>/sys</code> and <code>/var/lib/docker</code> read-only, and a
+              read-only mount does not make a privileged container a sandbox - so this runs on a personal
+              laptop with nothing confidential on it, not on a work machine. The panels needed the same care:
+              every query filters on the Compose project and service labels so it reports the demo container
+              instead of host totals, and the network panels drop loopback so the helper's traffic through
+              the Compose network is what shows up.
+            </p>
+            <dl class="stats">
+              <div class="stat"><dt>Services in the Compose file</dt><dd><span class="num" data-to="4">4</span></dd><span class="bar" aria-hidden="true"><span style="--p:44%"></span></span></div>
+              <div class="stat"><dt>Dashboard panels</dt><dd><span class="num" data-to="4">4</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span></div>
+              <div class="stat"><dt>Scrape interval</dt><dd><span class="num">5s</span></dd><span class="bar" aria-hidden="true"><span style="--p:20%"></span></span></div>
+              <div class="stat"><dt>Prometheus retention</dt><dd><span class="num">6h</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span></div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>Docker</li><li>Compose</li><li>Prometheus</li><li>Grafana</li><li>cAdvisor</li><li>Python</li><li>Linux</li>
+            </ul>
+            <p class="card-links"><a href="https://github.com/ahmed15-apt/local-monitoring-demo" rel="noopener">Repository <span aria-hidden="true">&#8599;</span></a></p>
+
+         </div>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 204" role="img" aria-labelledby="d7-title d7-desc">
+              <title id="d7-title">The local Docker monitoring stack</title>
+              <desc id="d7-desc">A throwaway helper container sends thirty requests to the demo app. cAdvisor reads the container's stats from the host, Prometheus scrapes cAdvisor every five seconds, and Grafana shows four provisioned panels over the Prometheus datasource. Every port is bound to 127.0.0.1.</desc>
+              <g class="n">
+                <rect x="4" y="4" width="150" height="44" rx="6"/><use class="ico" href="#i-activity" x="13.0" y="18.5" width="15" height="15"/>
+                <text x="79.0" y="22">cAdvisor</text>
+                <text x="79.0" y="38">privileged · host stats</text>
+              </g>
+              <path class="a" pathLength="1" d="M154 26 H 186 M181 21 L187 26 L181 31"/><path class="aflow" pathLength="1" d="M154 26 H 186"/><circle class="dflow" r="1.5" style="offset-path:path('M154 26 H 186');--i:0"/>
+              <g class="n">
+                <rect x="186" y="4" width="150" height="44" rx="6"/><use class="ico" href="#i-database" x="195.0" y="18.5" width="15" height="15"/>
+                <text x="261.0" y="22">Prometheus</text>
+                <text x="261.0" y="38">scrape every 5s</text>
+              </g>
+              <path class="a" pathLength="1" d="M261 48 V 76 M256 71 L261 76 L266 71"/><path class="aflow" pathLength="1" d="M261 48 V 76"/><circle class="dflow" r="1.5" style="offset-path:path('M261 48 V 76');--i:1"/>
+              <g class="n">
+                <rect x="186" y="76" width="150" height="44" rx="6"/><use class="ico" href="#i-layers" x="195.0" y="90.5" width="15" height="15"/>
+                <text x="261.0" y="94">Grafana</text>
+                <text x="261.0" y="110">4 provisioned panels</text>
+              </g>
+              <g class="n">
+                <rect x="4" y="76" width="150" height="44" rx="6"/><use class="ico" href="#i-container" x="13.0" y="90.5" width="15" height="15"/>
+                <text x="79.0" y="94">demo · Python</text>
+                <text x="79.0" y="110">0.5 CPU · 128 MB</text>
+              </g>
+              <path class="a" pathLength="1" d="M79 76 V 48 M74 53 L79 48 L84 53"/><path class="aflow" pathLength="1" d="M79 76 V 48"/><circle class="dflow" r="1.5" style="offset-path:path('M79 76 V 48');--i:2"/>
+              <path class="a" pathLength="1" d="M79 130 V 122 M74 127 L79 122 L84 127"/><path class="aflow" pathLength="1" d="M79 130 V 122"/><circle class="dflow" r="1.5" style="offset-path:path('M79 130 V 122');--i:3"/>
+              <g class="n">
+                <rect x="4" y="130" width="332" height="30" rx="6"/><use class="ico" href="#i-refresh-cw" x="13.0" y="137.5" width="15" height="15"/>
+                <text x="181.0" y="149">30 requests to demo:8000, then it stops</text>
+              </g>
+              <text class="lbl" x="4" y="182">prometheus-data and grafana-data are named volumes</text>
+              <text class="lbl" x="4" y="198">every published port binds to 127.0.0.1</text>
+            </svg>
+            <figcaption>cAdvisor has to run privileged to see the container at all; the panels are scoped to this one Compose service, not to host totals.</figcaption>
+          </figure>
+        <a class="card-diagram" href="diagrams/local-monitoring-demo.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
         </article>
       </div>
     </div>
