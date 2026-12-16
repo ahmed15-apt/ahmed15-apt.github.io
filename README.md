@@ -5,8 +5,7 @@ an empty `.nojekyll`, and this note.
 
 No build step, no framework, no external requests. Open `index.html` in a browser
 and it works. No fonts, icons or analytics are fetched from anywhere: Inter ships
-with the site as one latin-subset variable woff2 in `assets/fonts/`, and the hero
-videos live in `assets/`.
+with the site as one latin-subset variable woff2 in `assets/fonts/`.
 
 ## Push it to GitHub Pages
 
@@ -43,7 +42,8 @@ selected.
   `flex: 0 0 100%` with `scroll-snap-align: center`, so one card fills the row
   and a swipe, a trackpad gesture or the side arrows move one card at a time.
   The `.rail-arrow` buttons and the `01 / 04` counter are driven by the rail
-  block in the page script; the project index above jumps the row to a card
+  block in the page script (the counter lives on the `PROJECTS` heading line,
+  right-aligned, not under the row); the project index above jumps the row to a card
   instead of scrolling the page. To add a fifth project, copy a card and one
   `.proj-index` line: the arrows and the counter read the card count.
 - Each card carries an "Open the interactive diagram" link to its page under
@@ -51,7 +51,7 @@ selected.
   section is gone. It is the card's third grid child, after the body and the
   figure, so on one column it follows the diagram instead of sitting above it.
 - Cards in the row keep their own height (`align-items: flex-start`); the row
-  itself is as tall as the tallest, so the arrows and the counter never move.
+  itself is as tall as the tallest, so the arrows never move between cards.
 - Each diagram is a hand-written inline `<svg>`. The viewBox is 340 wide, so the
   labels stay readable at phone width.
 - Node glyphs are Lucide line icons (ISC licence) held once in the `<svg
@@ -68,10 +68,14 @@ selected.
 - Each project card carries a `<dl class="stats">` row: value, a thin bar, then
   the label. `--p` on the inner bar span sets the fill width; leave it off for a
   full bar. Only put numbers there that the repository actually shows.
-- The credentials strip at the bottom of the Skills section is a list of links.
-  Each `href` is a Credly public badge URL and each card's `aria-label` names the
-  credential. To add or replace one, copy an existing `<li>` and change the
-  issuer, the name and the URL. No badge images are loaded.
+- The credentials block at the bottom of the Skills section is a list of links,
+  laid out as a band: a header row (a tick, the label, and a note that each card
+  opens its verification) over a bordered panel holding the cards. Three across
+  on a desktop, two on a tablet, one on a phone, each card with a fixed 54px mark
+  column so the names line up down the grid. Each `href` is a Credly public badge
+  URL and each card's `aria-label` names the credential. To add or replace one,
+  copy an existing `<li>` and change the issuer, the name and the URL. No badge
+  images are loaded.
 
 ## Motion
 
@@ -92,42 +96,52 @@ the page is complete and static; nothing is hidden waiting for a script.
   in sequence (`--n` sets each node's delay) and the cluster boundary dashes
   march. Nothing is rasterised, so the type and the gradients stay sharp at any
   size, and `prefers-reduced-motion` stops all of it.
-- The hero scene is a light isometric drawing: a pale ground, dark UI panels on
-  thin plates riding an orange ribbon, and his name in open ground between the
-  runs. Two of the six panels are frosted rather than opaque, so the ground and
-  the ribbon read faintly through them; the rest are solid. Three drawings live
-  in the markup, a wide six-station one, a tablet four-station one and a narrow
-  three-station one, and a media query picks one. With JavaScript off the scene
-  is complete, because nothing in it depends on a script.
-- The motion is a video, not CSS: three looping files cut from those drawings
-  (`assets/hero-1440.mp4|webm`, `hero-1300.*`, `hero-390.*`), muted, autoplay,
-  loop, playsinline, no controls, chosen per width by `<source media>`. The
-  payload cubes ride the ribbon from station to station and pause at each one,
-  the drawing drifts a few pixels, the hub breathes and its ring turns, and the
-  loop is eight seconds. Every animation in the cut completes a whole number of
-  cycles in eight seconds, so the last frame joins the first with no jump.
-- The drawings themselves stay in the page underneath the video and are what a
-  slow connection, a failed video or a `prefers-reduced-motion` visitor sees, so
-  the still is the same scene rather than a separate picture, and there is no
-  poster image to download.
-- The ground is painted by CSS on `.hero`, not by the SVG, and its gradient runs
-  from the scene's light grey down to the page's own `#0A0C10` over the last
-  quarter of the hero. That is what carries the light hero into the dark page
-  without a seam, at any hero height.
-- Between 560px and 1299px the tablet drawing is used: four stations on two
-  straight runs at a constant 1:1 scale, so the panels stay the size of the
-  desktop ones instead of shrinking. Everything that must be seen sits inside
-  the middle 560 of that drawing, so a narrow viewport crops only the flanks,
-  where the ribbon runs on. Below 560px the narrow drawing is used, and below
-  360px it drops its panels for the same reason.
-- Pointer: one `pointermove` listener writes `--mx` / `--my` (-1..1 from the
-  viewport centre) on `:root` at most once per frame, after a short lerp. The
-  hero text moves up to 4px, tags 3px, and the cards tilt
-  up to 2.5 degrees. The card glow reads `--gx` / `--gy`, written by the same
-  frame.
-- Everything above is off under `prefers-reduced-motion: reduce`.
+- The hero is the frame from his reference: black ground, the name block
+  centred, and the pipeline drawn around it as big glass tiles, three down the
+  left (GitHub Actions, Docker, Terraform) and four down the right (Argo CD,
+  AWS, Monitoring, AI Agent). Each tile is a rounded dark object, not a flat
+  swatch: a vertical body gradient from #242b35 down to #0e1218, a 1px inner
+  highlight along the top edge, an inset shadow along the bottom, and a soft
+  specular sweep that crosses the face on hover. Every mark keeps its own
+  colour and silhouette and gets the same finish: a drop shadow under the
+  artwork so it sits on the tile rather than being printed on it. The marks are: the full-colour Docker whale, the two-tone GitHub Actions mark,
+  the AWS wordmark with its smile, the Terraform blocks lifted to a lighter
+  purple so they read on black, the Prometheus flame, the official CNCF Argo CD
+  squid-astronaut and a Lucide bot for the AI Agent. Under each tile the tool
+  name sits in dim letterspaced caps. There are no status pills.
+- Four soft blurred ribbons in muted orange, blue and violet sweep behind the
+  hero on their own layer and drift 16px over 34s. A radial scrim over the text
+  column keeps the type winning against them, and the field fades out at the
+  hero's foot so the black page below meets it with no edge.
+- The seven tiles are joined in pipeline order by thick curved arrows, each 4px
+  and each with a solid triangular head, not hairlines. They carry colour: one
+  accent per segment, cycling red #FF5C5C, orange #FFA23A and green #3DDC84, each
+  with a matching glow. Every arrow leaves the foot of one tile's caption, bows
+  to one side, and lands on the next tile's top edge, so the caption band stays
+  clear: no point of any wire falls inside a caption or the text block.
+- Motion travels along each stroke toward its head, continuously: a short white
+  dash with the segment's own glow runs the length of the arrow, the tile it
+  arrives at lights in that segment's colour and pops, then the next arrow runs.
+  The loop restarts from the first tile. The one long run, Terraform to Argo CD,
+  leaves the foot of Terraform's caption, crosses the hero's foot and comes up the
+  outside of the right column into Argo CD's right side, so no arrow enters the
+  text band: sampled along every wire, the closest approach to the text block is
+  119px at 1440, and no point falls inside it.
+- Routes are measured from the real tile positions, so the same code wires the
+  frame on a desktop and the four-column grid on a phone, where the row-wrap drops
+  from the last caption of one row, runs along the gap between the rows and comes
+  down into the first tile of the next. Under reduced motion all seven sit lit,
+  the arrows stay, and nothing moves.
+- Tiles are positioned by a three-column grid (tiles, text, tiles), so the name
+  block stays centred at every width. Below 860px the text comes first and the
+  seven tiles fall into a four-column grid under it.
+- The hero has no fixed height: it is the taller of the two tile columns plus its
+  own padding, which at 1440x900 is 638px of hero under a 63px nav, 701 of the
+  900 in total.
 
-Body text clears WCAG AA against the lightest point of the hero ground it sits on
-(measured: 14.5:1 for the headline, 7.6:1 for the lede, 5.5:1 for the tech strip
-and the location line, 4.8:1 for the green eyebrow, 5.1:1 for the primary
-button's label).
+Body text clears WCAG AA against the lightest flat patch of the hero ground under
+it, measured by cropping each element's box from the rendered page and taking the
+brightest 3x3-flat pixel behind it: 16.0:1 for the headline, 13.7:1 for the lede,
+9.7:1 for the tech strip, 6.7:1 for the location line, 9.6:1 for the nav links,
+15.3:1 for the eyebrow, 14.2:1 and 15.6:1 for the two buttons, and 4.8:1 for the
+dim tool captions under the tiles, the lowest reading on the page.
