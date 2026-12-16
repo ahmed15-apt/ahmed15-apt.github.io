@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-aud="recruiter">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
 <meta property="og:title" content="Ahmed Ibrahim Elodamy — Cloud / DevOps Engineer">
 <meta property="og:description" content="Kubernetes on AWS and GCP, Terraform, Ansible, CI/CD and observability.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c10'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' fill='%236ee7a8' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
 /* Runs before first paint. Two opt-in classes:
@@ -19,6 +19,11 @@
    Reduced motion gets neither, so every element keeps its visible, static style. */
 (function () {
   var root = document.documentElement, mq = window.matchMedia;
+  root.className += ' js';
+  try {
+    var a = sessionStorage.getItem('aud');
+    if (a === 'recruiter' || a === 'engineer' || a === 'founder') root.setAttribute('data-aud', a);
+  } catch (e) {}
   if (mq && mq('(prefers-reduced-motion: reduce)').matches) return;
   if ('IntersectionObserver' in window) root.className += ' motion';
   if (mq && mq('(hover: hover) and (pointer: fine)').matches) root.className += ' par';
@@ -30,36 +35,51 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <span class="mark" aria-hidden="true">ai</span>
+    <img class="mark" src="assets/mark.svg" width="24" height="24" alt="Ahmed Elodamy">
     <nav aria-label="Sections">
+      <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <p class="pill"><span class="dot" aria-hidden="true"></span>Available for work</p>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="aurora" aria-hidden="true">
-      <span class="blob b1"></span>
-      <span class="blob b2"></span>
-      <span class="blob b3"></span>
-    </div>
-    <div class="field" aria-hidden="true"><svg class="field-svg" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="rb0" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0%" stop-color="#2496ED"/><stop offset="25%" stop-color="#326CE5"/><stop offset="50%" stop-color="#F46800"/><stop offset="75%" stop-color="#E6522C"/><stop offset="100%" stop-color="#7B42BC"/></linearGradient><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0%" stop-color="#F46800"/><stop offset="25%" stop-color="#E6522C"/><stop offset="50%" stop-color="#7B42BC"/><stop offset="75%" stop-color="#FF9900"/><stop offset="100%" stop-color="#2088FF"/></linearGradient><linearGradient id="rb2" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0%" stop-color="#7B42BC"/><stop offset="25%" stop-color="#FF9900"/><stop offset="50%" stop-color="#2088FF"/><stop offset="75%" stop-color="#2496ED"/><stop offset="100%" stop-color="#326CE5"/></linearGradient><linearGradient id="rb3" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0%" stop-color="#2088FF"/><stop offset="25%" stop-color="#2496ED"/><stop offset="50%" stop-color="#326CE5"/><stop offset="75%" stop-color="#F46800"/><stop offset="100%" stop-color="#E6522C"/></linearGradient><linearGradient id="rb4" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0%" stop-color="#326CE5"/><stop offset="25%" stop-color="#F46800"/><stop offset="50%" stop-color="#E6522C"/><stop offset="75%" stop-color="#7B42BC"/><stop offset="100%" stop-color="#FF9900"/></linearGradient></defs><path class="bloom" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="stroke:url(#rb0);stroke-width:34;opacity:0.022"/><path class="bloom" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="stroke:url(#rb0);stroke-width:22;opacity:0.030"/><path class="bloom" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="stroke:url(#rb0);stroke-width:13;opacity:0.040"/><path class="bloom" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="stroke:url(#rb0);stroke-width:7;opacity:0.050"/><path class="strand" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="stroke:url(#rb0);animation-duration:16s;animation-delay:-0.0s"/><path class="hot-halo" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="animation-duration:9s;animation-delay:-0.0s"/><path class="hot" d="M-80 520 C 240 380 420 640 760 470 C 1050 320 1240 430 1520 300" style="animation-duration:9s;animation-delay:-0.0s"/><path class="bloom" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="stroke:url(#rb1);stroke-width:34;opacity:0.022"/><path class="bloom" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="stroke:url(#rb1);stroke-width:22;opacity:0.030"/><path class="bloom" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="stroke:url(#rb1);stroke-width:13;opacity:0.040"/><path class="bloom" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="stroke:url(#rb1);stroke-width:7;opacity:0.050"/><path class="strand" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="stroke:url(#rb1);animation-duration:19s;animation-delay:-2.4s"/><path class="hot-halo" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="animation-duration:11s;animation-delay:-1.7s"/><path class="hot" d="M-60 240 C 300 110 520 430 880 300 C 1150 200 1300 330 1520 180" style="animation-duration:11s;animation-delay:-1.7s"/><path class="bloom" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="stroke:url(#rb2);stroke-width:34;opacity:0.022"/><path class="bloom" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="stroke:url(#rb2);stroke-width:22;opacity:0.030"/><path class="bloom" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="stroke:url(#rb2);stroke-width:13;opacity:0.040"/><path class="bloom" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="stroke:url(#rb2);stroke-width:7;opacity:0.050"/><path class="strand" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="stroke:url(#rb2);animation-duration:22s;animation-delay:-4.8s"/><path class="hot-halo" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="animation-duration:13s;animation-delay:-3.4s"/><path class="hot" d="M-70 650 C 300 600 560 720 900 600 C 1150 510 1320 630 1520 520" style="animation-duration:13s;animation-delay:-3.4s"/><path class="bloom" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="stroke:url(#rb3);stroke-width:34;opacity:0.022"/><path class="bloom" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="stroke:url(#rb3);stroke-width:22;opacity:0.030"/><path class="bloom" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="stroke:url(#rb3);stroke-width:13;opacity:0.040"/><path class="bloom" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="stroke:url(#rb3);stroke-width:7;opacity:0.050"/><path class="strand" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="stroke:url(#rb3);animation-duration:25s;animation-delay:-7.2s"/><path class="hot-halo" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="animation-duration:15s;animation-delay:-5.1s"/><path class="hot" d="M-60 380 C 260 490 480 170 820 250 C 1120 330 1300 130 1520 220" style="animation-duration:15s;animation-delay:-5.1s"/><path class="bloom" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="stroke:url(#rb4);stroke-width:34;opacity:0.022"/><path class="bloom" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="stroke:url(#rb4);stroke-width:22;opacity:0.030"/><path class="bloom" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="stroke:url(#rb4);stroke-width:13;opacity:0.040"/><path class="bloom" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="stroke:url(#rb4);stroke-width:7;opacity:0.050"/><path class="strand" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="stroke:url(#rb4);animation-duration:28s;animation-delay:-9.6s"/><path class="hot-halo" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="animation-duration:17s;animation-delay:-6.8s"/><path class="hot" d="M-90 110 C 300 230 560 50 900 140 C 1150 210 1330 50 1520 120" style="animation-duration:17s;animation-delay:-6.8s"/></svg>      <svg class="flow flow-d" viewBox="0 0 1440 591.1" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fd1" gradientUnits="userSpaceOnUse" x1="1298.0" y1="514.0" x2="1298.0" y2="389.0"><stop offset="0" stop-color="#35D39A"/><stop offset="1" stop-color="#4285F4"/></linearGradient><marker id="ad1" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#4285F4"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker><linearGradient id="fd2" gradientUnits="userSpaceOnUse" x1="1298.0" y1="514.0" x2="1384.0" y2="101.0"><stop offset="0" stop-color="#35D39A"/><stop offset="1" stop-color="#FF9900"/></linearGradient><marker id="ad2" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#FF9900"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker><linearGradient id="fd3" gradientUnits="userSpaceOnUse" x1="1311.0" y1="101.0" x2="202.0" y2="515.0"><stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#9AA7B0"/></linearGradient><marker id="ad3" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#9AA7B0"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker><linearGradient id="fd4" gradientUnits="userSpaceOnUse" x1="131.0" y1="515.0" x2="131.0" y2="187.0"><stop offset="0" stop-color="#9AA7B0"/><stop offset="1" stop-color="#326CE5"/></linearGradient><marker id="ad4" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#326CE5"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker></defs><path class="t-shadow" d="M 1298.0,514.0 L 1298.0,389.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 1298.0,514.0 L 1298.0,389.0" style="stroke:url(#fd1)"/><path class="t-body" d="M 1298.0,514.0 L 1298.0,389.0" style="stroke:url(#fd1);marker-end:url(#ad1)"/><path class="t-core" d="M 1298.0,514.0 L 1298.0,389.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 1298.0,514.0 L 1298.0,389.0" style="stroke:url(#fd1);animation-duration:7.0s;animation-delay:0s"/><path class="t-shadow" d="M 1298.0,514.0 L 1385.0,514.0 Q 1390.0,514.0 1390.0,509.0 L 1390.0,106.0 Q 1390.0,101.0 1385.0,101.0 L 1384.0,101.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 1298.0,514.0 L 1385.0,514.0 Q 1390.0,514.0 1390.0,509.0 L 1390.0,106.0 Q 1390.0,101.0 1385.0,101.0 L 1384.0,101.0" style="stroke:url(#fd2)"/><path class="t-body" d="M 1298.0,514.0 L 1385.0,514.0 Q 1390.0,514.0 1390.0,509.0 L 1390.0,106.0 Q 1390.0,101.0 1385.0,101.0 L 1384.0,101.0" style="stroke:url(#fd2);marker-end:url(#ad2)"/><path class="t-core" d="M 1298.0,514.0 L 1385.0,514.0 Q 1390.0,514.0 1390.0,509.0 L 1390.0,106.0 Q 1390.0,101.0 1385.0,101.0 L 1384.0,101.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 1298.0,514.0 L 1385.0,514.0 Q 1390.0,514.0 1390.0,509.0 L 1390.0,106.0 Q 1390.0,101.0 1385.0,101.0 L 1384.0,101.0" style="stroke:url(#fd2);animation-duration:8.4s;animation-delay:-2.0s"/><path class="t-shadow" d="M 131.0,515.0 L 131.0,187.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 131.0,515.0 L 131.0,187.0" style="stroke:url(#fd4)"/><path class="t-body" d="M 131.0,515.0 L 131.0,187.0" style="stroke:url(#fd4);marker-end:url(#ad4)"/><path class="t-core" d="M 131.0,515.0 L 131.0,187.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 131.0,515.0 L 131.0,187.0" style="stroke:url(#fd4);animation-duration:6.4s;animation-delay:-4.8s"/></svg><svg class="flow flow-t" viewBox="0 0 1024 582.8" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ft1" gradientUnits="userSpaceOnUse" x1="903.0" y1="506.0" x2="903.0" y2="386.0"><stop offset="0" stop-color="#35D39A"/><stop offset="1" stop-color="#4285F4"/></linearGradient><marker id="at1" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#4285F4"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker><linearGradient id="ft2" gradientUnits="userSpaceOnUse" x1="903.0" y1="506.0" x2="985.0" y2="101.0"><stop offset="0" stop-color="#35D39A"/><stop offset="1" stop-color="#FF9900"/></linearGradient><marker id="at2" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#FF9900"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker><linearGradient id="ft3" gradientUnits="userSpaceOnUse" x1="912.0" y1="101.0" x2="39.0" y2="507.0"><stop offset="0" stop-color="#FF9900"/><stop offset="1" stop-color="#9AA7B0"/></linearGradient><marker id="at3" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#9AA7B0"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker><linearGradient id="ft4" gradientUnits="userSpaceOnUse" x1="110.0" y1="507.0" x2="110.0" y2="186.0"><stop offset="0" stop-color="#9AA7B0"/><stop offset="1" stop-color="#326CE5"/></linearGradient><marker id="at4" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#326CE5"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker></defs><path class="t-shadow" d="M 903.0,506.0 L 903.0,386.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 903.0,506.0 L 903.0,386.0" style="stroke:url(#ft1)"/><path class="t-body" d="M 903.0,506.0 L 903.0,386.0" style="stroke:url(#ft1);marker-end:url(#at1)"/><path class="t-core" d="M 903.0,506.0 L 903.0,386.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 903.0,506.0 L 903.0,386.0" style="stroke:url(#ft1);animation-duration:7.0s;animation-delay:0s"/><path class="t-shadow" d="M 903.0,506.0 L 985.0,506.0 Q 990.0,506.0 990.0,501.0 L 990.0,106.0 Q 990.0,101.0 985.0,101.0 L 985.0,101.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 903.0,506.0 L 985.0,506.0 Q 990.0,506.0 990.0,501.0 L 990.0,106.0 Q 990.0,101.0 985.0,101.0 L 985.0,101.0" style="stroke:url(#ft2)"/><path class="t-body" d="M 903.0,506.0 L 985.0,506.0 Q 990.0,506.0 990.0,501.0 L 990.0,106.0 Q 990.0,101.0 985.0,101.0 L 985.0,101.0" style="stroke:url(#ft2);marker-end:url(#at2)"/><path class="t-core" d="M 903.0,506.0 L 985.0,506.0 Q 990.0,506.0 990.0,501.0 L 990.0,106.0 Q 990.0,101.0 985.0,101.0 L 985.0,101.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 903.0,506.0 L 985.0,506.0 Q 990.0,506.0 990.0,501.0 L 990.0,106.0 Q 990.0,101.0 985.0,101.0 L 985.0,101.0" style="stroke:url(#ft2);animation-duration:8.4s;animation-delay:-2.0s"/><path class="t-shadow" d="M 110.0,507.0 L 110.0,186.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 110.0,507.0 L 110.0,186.0" style="stroke:url(#ft4)"/><path class="t-body" d="M 110.0,507.0 L 110.0,186.0" style="stroke:url(#ft4);marker-end:url(#at4)"/><path class="t-core" d="M 110.0,507.0 L 110.0,186.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 110.0,507.0 L 110.0,186.0" style="stroke:url(#ft4);animation-duration:6.4s;animation-delay:-4.8s"/></svg><svg class="flow flow-m" viewBox="0 0 390 573.2" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fm1" gradientUnits="userSpaceOnUse" x1="334.0" y1="530.0" x2="334.0" y2="358.0"><stop offset="0" stop-color="#35D39A"/><stop offset="1" stop-color="#4285F4"/></linearGradient><marker id="am1" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1,1.2 L9.2,5 L1,8.8 Z" fill="#04070a"/><path d="M1,2.1 L8.3,5 L1,7.9 Z" fill="#4285F4"/><path d="M1,2.1 L8.3,5 L1,4.3 Z" fill="#ffffff" opacity="0.35"/></marker></defs><path class="t-shadow" d="M 334.0,530.0 L 334.0,358.0" transform="translate(0,2.4)" style="stroke:#04070a"/><path class="t-glow" d="M 334.0,530.0 L 334.0,358.0" style="stroke:url(#fm1)"/><path class="t-body" d="M 334.0,530.0 L 334.0,358.0" style="stroke:url(#fm1);marker-end:url(#am1)"/><path class="t-core" d="M 334.0,530.0 L 334.0,358.0" transform="translate(-0.5,-0.6)"/><path class="pulse" d="M 334.0,530.0 L 334.0,358.0" style="stroke:url(#fm1);animation-duration:7.0s;animation-delay:0s"/></svg><div class="elabels elabels-d" aria-hidden="true"><span style="left:90.1%;top:70.7%">deploy</span><span style="left:96.5%;top:50.8%">deploy</span><span style="left:9.1%;top:55.8%">schedule</span></div><div class="elabels elabels-t" aria-hidden="true"><span style="left:88.2%;top:72.0%">deploy</span><span style="left:96.7%;top:50.0%">deploy</span><span style="left:10.7%;top:56.0%">schedule</span></div><span class="shot shot-servers"><img src="assets/servers-3d.png" alt="" width="560" height="560" decoding="async"><span class="cap">Servers</span></span>
-      <span class="shot shot-aws"><img src="assets/aws-3d.png" alt="" width="560" height="560" decoding="async"><span class="cap">AWS</span></span>
-      <span class="shot shot-gcp"><img src="assets/gcp-3d.png" alt="" width="560" height="560" decoding="async"><span class="cap">GCP</span></span>
-
-      <span class="shot shot-k8s"><img src="assets/k8s-3d.png" alt="" width="900" height="900" decoding="async"><span class="cap">Kubernetes</span></span>
-      <span class="shot shot-agent"><img src="assets/agent-3d.png" alt="" width="900" height="900" decoding="async"><span class="cap">Agent</span></span>
-    </div>
+  <section class="hero" data-motion="slide" aria-labelledby="hero-title">
+    <div class="hero-scene" aria-hidden="true"><svg class="hero-scene-svg wide" viewBox="0 0 1440 1060" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>
+<filter id="soft9" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="soft12" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="12"/></filter>
+<radialGradient id="hubGlow"><stop offset="0" stop-color="#2F7DF6" stop-opacity=".55"/><stop offset="1" stop-color="#2F7DF6" stop-opacity="0"/></radialGradient>
+<radialGradient id="hubBall" cx=".35" cy=".3"><stop offset="0" stop-color="#8FC0FF"/><stop offset="1" stop-color="#1B4FB0"/></radialGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#EDEFF2"/><stop offset=".55" stop-color="#E5E8EC"/><stop offset="1" stop-color="#D6DAE0"/></linearGradient>
+<linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs><ellipse cx="720" cy="318" rx="792" ry="445" fill="url(#vign)" opacity=".7"/><path d="M0 138 Q 720 21 1440 138" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/><path d="M0 164 Q 720 48 1440 164" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".35"/><g filter="url(#soft9)" opacity=".26" transform="translate(0,7)"><path d="M-70.0,160.0 L1240.0,160.0 L1240.0,758.0 L-70.0,758.0" fill="none" stroke="#1B2027" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M-70.0,160.0 L1240.0,160.0 L1240.0,758.0 L-70.0,758.0" fill="none" stroke="#CE560B" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,5)"/><path d="M-70.0,160.0 L1240.0,160.0 L1240.0,758.0 L-70.0,758.0" fill="none" stroke="#F2731F" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/><path d="M-70.0,160.0 L1240.0,160.0 L1240.0,758.0 L-70.0,758.0" fill="none" stroke="#FF9450" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".55" transform="translate(0,-11)"/><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M468.0,181.3 L597.3,199.6 L468.0,218.0 L338.7,199.6 Z" fill="#1B2027" /></g><path d="M324.4,163.0 L468.0,192.6 L468.0,201.6 L324.4,172.0 Z" fill="#16191E" /><path d="M468.0,192.6 L611.6,163.0 L611.6,172.0 L468.0,201.6 Z" fill="#0E1116" /><path d="M468.0,133.4 L611.6,163.0 L468.0,192.6 L324.4,163.0 Z" fill="#252B33" /><path d="M468.0,133.4 L611.6,163.0 L468.0,192.6 L324.4,163.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M324.4,172.0 L468.0,201.6 L611.6,172.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M474.0,126.2 L602.5,164.0 L474.0,201.8 L345.5,164.0 Z" fill="#1B2027" /></g><g transform="translate(468,158) skewX(-3.0)"><rect x="-123.0" y="-123.0" width="252.0" height="126.0" rx="8" fill="#0B0E12" /><rect x="-126.0" y="-126.0" width="252.0" height="126.0" rx="8" fill="#16191E" /><rect x="-126.0" y="-126.0" width="252.0" height="126.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-126.0,-107.0 L-126.0,-119.0 Q-126.0,-126.0 -119.0,-126.0 L119.0,-126.0 Q126.0,-126.0 126.0,-119.0 L126.0,-107.0 Z" fill="#1E232A"/><rect x="-126.0" y="-113.0" width="252.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-113.0" cy="-116.5" r="3" fill="#F2731F"/><text x="-104.0" y="-113.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Actions</text><text x="116.0" y="-113.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">main</text><circle cx="-112.0" cy="-96.5" r="2.6" fill="#3FBF7F"/><rect x="-104.0" y="-99.0" width="78.0" height="5.0" rx="1.4" fill="#333B45" /><text x="116.0" y="-94.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:04</text><circle cx="-112.0" cy="-81.5" r="2.6" fill="#3FBF7F"/><rect x="-104.0" y="-84.0" width="104.0" height="5.0" rx="1.4" fill="#333B45" /><text x="116.0" y="-79.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:11</text><circle cx="-112.0" cy="-66.5" r="2.6" fill="#3FBF7F"/><rect x="-104.0" y="-69.0" width="62.0" height="5.0" rx="1.4" fill="#333B45" /><text x="116.0" y="-64.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:38</text><circle cx="-112.0" cy="-51.5" r="2.6" fill="#F2A33C"/><rect x="-104.0" y="-54.0" width="88.0" height="5.0" rx="1.4" fill="#333B45" /><text x="116.0" y="-49.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:19</text><rect x="-118.0" y="-28.0" width="236.0" height="1.0" rx="0" fill="#2C333C" /><text x="-114.0" y="-13.0" font-size="6.6" fill="#3FBF7F" font-family="inherit">build and test</text><text x="114.0" y="-13.0" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">1m 12s</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M902.0,180.4 L1021.0,197.3 L902.0,214.2 L783.0,197.3 Z" fill="#1B2027" /></g><path d="M769.8,163.0 L902.0,190.3 L902.0,199.3 L769.8,172.0 Z" fill="#16191E" /><path d="M902.0,190.3 L1034.2,163.0 L1034.2,172.0 L902.0,199.3 Z" fill="#0E1116" /><path d="M902.0,135.7 L1034.2,163.0 L902.0,190.3 L769.8,163.0 Z" fill="#252B33" /><path d="M902.0,135.7 L1034.2,163.0 L902.0,190.3 L769.8,163.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M769.8,172.0 L902.0,199.3 L1034.2,172.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M908.0,129.2 L1026.3,164.0 L908.0,198.8 L789.7,164.0 Z" fill="#1B2027" /></g><g transform="translate(902,158) skewX(-3.0)"><rect x="-113.0" y="-117.0" width="232.0" height="120.0" rx="8" fill="#0B0E12" /><rect x="-116.0" y="-120.0" width="232.0" height="120.0" rx="8" fill="#16191E" /><rect x="-116.0" y="-120.0" width="232.0" height="120.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-116.0,-101.0 L-116.0,-113.0 Q-116.0,-120.0 -109.0,-120.0 L109.0,-120.0 Q116.0,-120.0 116.0,-113.0 L116.0,-101.0 Z" fill="#1E232A"/><rect x="-116.0" y="-107.0" width="232.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-103.0" cy="-110.5" r="3" fill="#F2731F"/><text x="-94.0" y="-107.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Images</text><text x="106.0" y="-107.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">local</text><rect x="-106.0" y="-98.0" width="11.0" height="11.0" rx="2" fill="#2E3540" /><rect x="-103.5" y="-95.5" width="6.0" height="6.0" rx="1" fill="#2F7DF6" /><text x="-89.0" y="-89.0" font-size="7" fill="#C9D2DE" font-family="inherit">api<tspan fill="#78838F">:1.4.2</tspan></text><text x="106.0" y="-89.0" font-size="6.4" fill="#78838F" text-anchor="end" font-family="inherit">82 MB</text><rect x="-106.0" y="-79.0" width="11.0" height="11.0" rx="2" fill="#2E3540" /><rect x="-103.5" y="-76.5" width="6.0" height="6.0" rx="1" fill="#2F7DF6" /><text x="-89.0" y="-70.0" font-size="7" fill="#C9D2DE" font-family="inherit">worker<tspan fill="#78838F">:1.4.2</tspan></text><text x="106.0" y="-70.0" font-size="6.4" fill="#78838F" text-anchor="end" font-family="inherit">61 MB</text><rect x="-106.0" y="-60.0" width="11.0" height="11.0" rx="2" fill="#2E3540" /><rect x="-103.5" y="-57.5" width="6.0" height="6.0" rx="1" fill="#2F7DF6" /><text x="-89.0" y="-51.0" font-size="7" fill="#C9D2DE" font-family="inherit">nginx<tspan fill="#78838F">:1.27</tspan></text><text x="106.0" y="-51.0" font-size="6.4" fill="#78838F" text-anchor="end" font-family="inherit">48 MB</text><rect x="-106.0" y="-28.0" width="212.0" height="6.0" rx="3" fill="#262D36" /><rect x="-106.0" y="-28.0" width="144.2" height="6.0" rx="3" fill="#2F7DF6" /><text x="-106.0" y="-8.0" font-size="6.4" fill="#78838F" font-family="inherit">pulling manifest · 68%</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M1240.0,576.4 L1360.0,593.5 L1240.0,610.5 L1120.0,593.5 Z" fill="#1B2027" /></g><path d="M1106.6,559.0 L1240.0,586.5 L1240.0,595.5 L1106.6,568.0 Z" fill="#16191E" /><path d="M1240.0,586.5 L1373.4,559.0 L1373.4,568.0 L1240.0,595.5 Z" fill="#0E1116" /><path d="M1240.0,531.5 L1373.4,559.0 L1240.0,586.5 L1106.6,559.0 Z" fill="#252B33" /><path d="M1240.0,531.5 L1373.4,559.0 L1240.0,586.5 L1106.6,559.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M1106.6,568.0 L1240.0,595.5 L1373.4,568.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M1246.0,524.9 L1365.3,560.0 L1246.0,595.1 L1126.7,560.0 Z" fill="#1B2027" /></g><g transform="translate(1240,554) skewX(-3.0)"><rect x="-114.0" y="-147.0" width="234.0" height="150.0" rx="8" fill="#0B0E12" /><rect x="-117.0" y="-150.0" width="234.0" height="150.0" rx="8" fill="#16191E" /><rect x="-117.0" y="-150.0" width="234.0" height="150.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-117.0,-131.0 L-117.0,-143.0 Q-117.0,-150.0 -110.0,-150.0 L110.0,-150.0 Q117.0,-150.0 117.0,-143.0 L117.0,-131.0 Z" fill="#1E232A"/><rect x="-117.0" y="-137.0" width="234.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-104.0" cy="-140.5" r="3" fill="#F2731F"/><text x="-95.0" y="-137.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Pods</text><text x="107.0" y="-137.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">k3d</text><text x="-105.0" y="-118.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">web-7f9c4</text><rect x="59.0" y="-127.0" width="44.0" height="12.0" rx="6" fill="rgba(255,255,255,.05)" /><circle cx="67.0" cy="-121.0" r="2.4" fill="#3FBF7F"/><text x="73.0" y="-118.0" font-size="6" fill="#3FBF7F" font-family="inherit">Running</text><text x="-105.0" y="-101.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">api-5d8b2</text><rect x="59.0" y="-110.0" width="44.0" height="12.0" rx="6" fill="rgba(255,255,255,.05)" /><circle cx="67.0" cy="-104.0" r="2.4" fill="#3FBF7F"/><text x="73.0" y="-101.0" font-size="6" fill="#3FBF7F" font-family="inherit">Running</text><text x="-105.0" y="-84.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">worker-2c1f9</text><rect x="59.0" y="-93.0" width="44.0" height="12.0" rx="6" fill="rgba(255,255,255,.05)" /><circle cx="67.0" cy="-87.0" r="2.4" fill="#3FBF7F"/><text x="73.0" y="-84.0" font-size="6" fill="#3FBF7F" font-family="inherit">Running</text><text x="-105.0" y="-67.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">sync-9a4e7</text><rect x="59.0" y="-76.0" width="44.0" height="12.0" rx="6" fill="rgba(255,255,255,.05)" /><circle cx="67.0" cy="-70.0" r="2.4" fill="#F2A33C"/><text x="73.0" y="-67.0" font-size="6" fill="#F2A33C" font-family="inherit">Pending</text><text x="-105.0" y="-42.0" font-size="6.4" fill="#78838F" font-family="inherit">3 of 4 ready · 0 restarts</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M1002.0,778.6 L1124.1,796.0 L1002.0,813.3 L879.9,796.0 Z" fill="#1B2027" /></g><path d="M866.3,761.0 L1002.0,789.0 L1002.0,798.0 L866.3,770.0 Z" fill="#16191E" /><path d="M1002.0,789.0 L1137.7,761.0 L1137.7,770.0 L1002.0,798.0 Z" fill="#0E1116" /><path d="M1002.0,733.0 L1137.7,761.0 L1002.0,789.0 L866.3,761.0 Z" fill="#252B33" /><path d="M1002.0,733.0 L1137.7,761.0 L1002.0,789.0 L866.3,761.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M866.3,770.0 L1002.0,798.0 L1137.7,770.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M1008.0,726.3 L1129.4,762.0 L1008.0,797.7 L886.6,762.0 Z" fill="#1B2027" /></g><g transform="translate(1002,756) skewX(-3.0)"><rect x="-116.0" y="-121.0" width="238.0" height="124.0" rx="8" fill="#0B0E12" /><rect x="-119.0" y="-124.0" width="238.0" height="124.0" rx="8" fill="#16191E" /><rect x="-119.0" y="-124.0" width="238.0" height="124.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-119.0,-105.0 L-119.0,-117.0 Q-119.0,-124.0 -112.0,-124.0 L112.0,-124.0 Q119.0,-124.0 119.0,-117.0 L119.0,-105.0 Z" fill="#1E232A"/><rect x="-119.0" y="-111.0" width="238.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-106.0" cy="-114.5" r="3" fill="#F2731F"/><text x="-97.0" y="-111.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">terraform plan</text><text x="109.0" y="-111.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">prod</text><text x="-106.0" y="-90.0" font-size="9" fill="#3FBF7F" font-family="inherit">+</text><text x="-95.0" y="-90.0" font-size="7" fill="#C9D2DE" font-family="inherit">12 to add</text><text x="-106.0" y="-73.0" font-size="9" fill="#F2A33C" font-family="inherit">~</text><text x="-95.0" y="-73.0" font-size="7" fill="#C9D2DE" font-family="inherit">3 to change</text><text x="-106.0" y="-56.0" font-size="9" fill="#E2554B" font-family="inherit">-</text><text x="-95.0" y="-56.0" font-size="7" fill="#C9D2DE" font-family="inherit">1 to destroy</text><rect x="-111.0" y="-32.0" width="222.0" height="1.0" rx="0" fill="#2C333C" /><text x="-107.0" y="-17.0" font-size="6.2" fill="#78838F" font-family="inherit">aws_eks_cluster.main</text><text x="-107.0" y="-6.0" font-size="6.2" fill="#78838F" font-family="inherit">aws_db_instance.postgres</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M642.0,778.9 L767.2,796.7 L642.0,814.4 L516.8,796.7 Z" fill="#1B2027" /></g><path d="M502.9,761.0 L642.0,789.7 L642.0,798.7 L502.9,770.0 Z" fill="#16191E" /><path d="M642.0,789.7 L781.1,761.0 L781.1,770.0 L642.0,798.7 Z" fill="#0E1116" /><path d="M642.0,732.3 L781.1,761.0 L642.0,789.7 L502.9,761.0 Z" fill="#252B33" /><path d="M642.0,732.3 L781.1,761.0 L642.0,789.7 L502.9,761.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M502.9,770.0 L642.0,798.7 L781.1,770.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M648.0,725.4 L772.4,762.0 L648.0,798.6 L523.6,762.0 Z" fill="#1B2027" /></g><g transform="translate(642,756) skewX(-3.0)"><rect x="-119.0" y="-115.0" width="244.0" height="118.0" rx="8" fill="#0B0E12" /><rect x="-122.0" y="-118.0" width="244.0" height="118.0" rx="8" fill="#16191E" /><rect x="-122.0" y="-118.0" width="244.0" height="118.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-122.0,-99.0 L-122.0,-111.0 Q-122.0,-118.0 -115.0,-118.0 L115.0,-118.0 Q122.0,-118.0 122.0,-111.0 L122.0,-99.0 Z" fill="#1E232A"/><rect x="-122.0" y="-105.0" width="244.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-109.0" cy="-108.5" r="3" fill="#F2731F"/><text x="-100.0" y="-105.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">AWS console</text><text x="112.0" y="-105.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">eu-west-1</text><text x="-110.0" y="-85.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">EKS · cluster</text><circle cx="60.0" cy="-88.0" r="2.4" fill="#3FBF7F"/><rect x="68.0" y="-92.0" width="40.0" height="5.0" rx="2" fill="#2A313B" /><rect x="68.0" y="-92.0" width="16.8" height="5.0" rx="2" fill="#F2731F" /><text x="-110.0" y="-65.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">RDS · postgres</text><circle cx="60.0" cy="-68.0" r="2.4" fill="#3FBF7F"/><rect x="68.0" y="-72.0" width="40.0" height="5.0" rx="2" fill="#2A313B" /><rect x="68.0" y="-72.0" width="11.2" height="5.0" rx="2" fill="#F2731F" /><text x="-110.0" y="-45.0" font-size="6.8" fill="#C9D2DE" font-family="inherit">EC2 · 3 nodes</text><circle cx="60.0" cy="-48.0" r="2.4" fill="#3FBF7F"/><rect x="68.0" y="-52.0" width="40.0" height="5.0" rx="2" fill="#2A313B" /><rect x="68.0" y="-52.0" width="24.4" height="5.0" rx="2" fill="#F2731F" /><text x="-110.0" y="-14.0" font-size="6.2" fill="#78838F" font-family="inherit">all resources healthy · 2 AZ</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M298.0,779.2 L426.2,797.4 L298.0,815.6 L169.8,797.4 Z" fill="#1B2027" /></g><path d="M155.5,761.0 L298.0,790.4 L298.0,799.4 L155.5,770.0 Z" fill="#16191E" /><path d="M298.0,790.4 L440.5,761.0 L440.5,770.0 L298.0,799.4 Z" fill="#0E1116" /><path d="M298.0,731.6 L440.5,761.0 L298.0,790.4 L155.5,761.0 Z" fill="#252B33" /><path d="M298.0,731.6 L440.5,761.0 L298.0,790.4 L155.5,761.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M155.5,770.0 L298.0,799.4 L440.5,770.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M304.0,724.5 L431.5,762.0 L304.0,799.5 L176.5,762.0 Z" fill="#1B2027" /></g><g transform="translate(298,756) skewX(-3.0)"><rect x="-122.0" y="-123.0" width="250.0" height="126.0" rx="8" fill="#0B0E12" /><rect x="-125.0" y="-126.0" width="250.0" height="126.0" rx="8" fill="#16191E" /><rect x="-125.0" y="-126.0" width="250.0" height="126.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-125.0,-107.0 L-125.0,-119.0 Q-125.0,-126.0 -118.0,-126.0 L118.0,-126.0 Q125.0,-126.0 125.0,-119.0 L125.0,-107.0 Z" fill="#1E232A"/><rect x="-125.0" y="-113.0" width="250.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-112.0" cy="-116.5" r="3" fill="#F2731F"/><text x="-103.0" y="-113.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Grafana</text><text x="115.0" y="-113.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">SLO</text><rect x="-113.0" y="-47.7" width="8.0" height="17.7" rx="2" fill="#2F7DF6" /><rect x="-100.0" y="-57.0" width="8.0" height="27.0" rx="2" fill="#F2731F" /><rect x="-87.0" y="-52.9" width="8.0" height="22.9" rx="2" fill="#2F7DF6" /><rect x="-74.0" y="-65.4" width="8.0" height="35.4" rx="2" fill="#F2731F" /><rect x="-61.0" y="-60.2" width="8.0" height="30.2" rx="2" fill="#2F7DF6" /><path d="M-41.0,-38.0 L-29.0,-56.0 L-17.0,-46.0 L-5.0,-70.0" fill="none" stroke="#FF9450" stroke-width="1.8" stroke-linejoin="round"/><text x="113.0" y="-92.0" font-size="11" fill="#C9D2DE" text-anchor="end" font-family="inherit">99.5%</text><text x="113.0" y="-82.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">availability</text><text x="113.0" y="-66.0" font-size="11" fill="#C9D2DE" text-anchor="end" font-family="inherit">43</text><text x="113.0" y="-56.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">alert rules</text></g></g><g filter="url(#soft9)" opacity="0.24"><path d="M702.0,148.5 L717.0,156.0 L702.0,163.5 L687.0,156.0 Z" fill="#1B2027" /></g><path d="M687.0,134.6 L702.0,142.1 L702.0,159.5 L687.0,152.0 Z" fill="#14181D" /><path d="M702.0,142.1 L717.0,134.6 L717.0,152.0 L702.0,159.5 Z" fill="#0B0E12" /><path d="M702.0,127.1 L717.0,134.6 L702.0,142.1 L687.0,134.6 Z" fill="#1E232A" /><path d="M702.0,127.1 L717.0,134.6 L702.0,142.1 L687.0,134.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M1064.0,148.5 L1079.0,156.0 L1064.0,163.5 L1049.0,156.0 Z" fill="#1B2027" /></g><path d="M1049.0,134.6 L1064.0,142.1 L1064.0,159.5 L1049.0,152.0 Z" fill="#14181D" /><path d="M1064.0,142.1 L1079.0,134.6 L1079.0,152.0 L1064.0,159.5 Z" fill="#0B0E12" /><path d="M1064.0,127.1 L1079.0,134.6 L1064.0,142.1 L1049.0,134.6 Z" fill="#1E232A" /><path d="M1064.0,127.1 L1079.0,134.6 L1064.0,142.1 L1049.0,134.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M1236.0,264.5 L1251.0,272.0 L1236.0,279.5 L1221.0,272.0 Z" fill="#1B2027" /></g><path d="M1221.0,250.6 L1236.0,258.1 L1236.0,275.5 L1221.0,268.0 Z" fill="#14181D" /><path d="M1236.0,258.1 L1251.0,250.6 L1251.0,268.0 L1236.0,275.5 Z" fill="#0B0E12" /><path d="M1236.0,243.1 L1251.0,250.6 L1236.0,258.1 L1221.0,250.6 Z" fill="#1E232A" /><path d="M1236.0,243.1 L1251.0,250.6 L1236.0,258.1 L1221.0,250.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M1236.0,722.5 L1251.0,730.0 L1236.0,737.5 L1221.0,730.0 Z" fill="#1B2027" /></g><path d="M1221.0,708.6 L1236.0,716.1 L1236.0,733.5 L1221.0,726.0 Z" fill="#14181D" /><path d="M1236.0,716.1 L1251.0,708.6 L1251.0,726.0 L1236.0,733.5 Z" fill="#0B0E12" /><path d="M1236.0,701.1 L1251.0,708.6 L1236.0,716.1 L1221.0,708.6 Z" fill="#1E232A" /><path d="M1236.0,701.1 L1251.0,708.6 L1236.0,716.1 L1221.0,708.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M1150.0,746.5 L1165.0,754.0 L1150.0,761.5 L1135.0,754.0 Z" fill="#1B2027" /></g><path d="M1135.0,732.6 L1150.0,740.1 L1150.0,757.5 L1135.0,750.0 Z" fill="#14181D" /><path d="M1150.0,740.1 L1165.0,732.6 L1165.0,750.0 L1150.0,757.5 Z" fill="#0B0E12" /><path d="M1150.0,725.1 L1165.0,732.6 L1150.0,740.1 L1135.0,732.6 Z" fill="#1E232A" /><path d="M1150.0,725.1 L1165.0,732.6 L1150.0,740.1 L1135.0,732.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M466.0,746.5 L481.0,754.0 L466.0,761.5 L451.0,754.0 Z" fill="#1B2027" /></g><path d="M451.0,732.6 L466.0,740.1 L466.0,757.5 L451.0,750.0 Z" fill="#14181D" /><path d="M466.0,740.1 L481.0,732.6 L481.0,750.0 L466.0,757.5 Z" fill="#0B0E12" /><path d="M466.0,725.1 L481.0,732.6 L466.0,740.1 L451.0,732.6 Z" fill="#1E232A" /><path d="M466.0,725.1 L481.0,732.6 L466.0,740.1 L451.0,732.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M110.0,746.5 L125.0,754.0 L110.0,761.5 L95.0,754.0 Z" fill="#1B2027" /></g><path d="M95.0,732.6 L110.0,740.1 L110.0,757.5 L95.0,750.0 Z" fill="#14181D" /><path d="M110.0,740.1 L125.0,732.6 L125.0,750.0 L110.0,757.5 Z" fill="#0B0E12" /><path d="M110.0,725.1 L125.0,732.6 L110.0,740.1 L95.0,732.6 Z" fill="#1E232A" /><path d="M110.0,725.1 L125.0,732.6 L110.0,740.1 L95.0,732.6 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g class="hubg"><g filter="url(#soft9)" opacity="0.28"><path d="M1240.0,663.0 L1288.0,686.0 L1240.0,709.0 L1192.0,686.0 Z" fill="#1B2027" /></g><ellipse cx="1240" cy="668" rx="34" ry="17" fill="none" stroke="#F2731F" stroke-width="5"/><ellipse cx="1240" cy="662" rx="34" ry="17" fill="none" stroke="#FF9450" stroke-width="1.4" opacity=".6"/><circle cx="1240" cy="652" r="26" fill="url(#hubGlow)"/><circle cx="1240" cy="652" r="12" fill="url(#hubBall)"/><circle cx="1236" cy="647" r="3.4" fill="#BFD8FF" opacity=".85"/></g></svg><svg class="hero-scene-svg narrow" viewBox="0 0 390 1090" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>
+<filter id="soft9" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="soft12" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="12"/></filter>
+<radialGradient id="hubGlow"><stop offset="0" stop-color="#2F7DF6" stop-opacity=".55"/><stop offset="1" stop-color="#2F7DF6" stop-opacity="0"/></radialGradient>
+<radialGradient id="hubBall" cx=".35" cy=".3"><stop offset="0" stop-color="#8FC0FF"/><stop offset="1" stop-color="#1B4FB0"/></radialGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#EDEFF2"/><stop offset=".55" stop-color="#E5E8EC"/><stop offset="1" stop-color="#D6DAE0"/></linearGradient>
+<linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs><ellipse cx="195.0" cy="283.40000000000003" rx="241.8" ry="327.0" fill="url(#vign)" opacity=".7"/><path d="M0 96 Q 195.0 46 390 96" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".5"/><g filter="url(#soft9)" opacity=".26" transform="translate(0,7)"><path d="M-60.0,137.0 L450.0,137.0" fill="none" stroke="#1B2027" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M-60.0,137.0 L450.0,137.0" fill="none" stroke="#CE560B" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,5)"/><path d="M-60.0,137.0 L450.0,137.0" fill="none" stroke="#F2731F" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/><path d="M-60.0,137.0 L450.0,137.0" fill="none" stroke="#FF9450" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".55" transform="translate(0,-11)"/><g filter="url(#soft9)" opacity=".26" transform="translate(0,7)"><path d="M-60.0,829.0 L450.0,829.0" fill="none" stroke="#1B2027" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M-60.0,829.0 L450.0,829.0" fill="none" stroke="#CE560B" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" transform="translate(0,5)"/><path d="M-60.0,829.0 L450.0,829.0" fill="none" stroke="#F2731F" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/><path d="M-60.0,829.0 L450.0,829.0" fill="none" stroke="#FF9450" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".55" transform="translate(0,-11)"/><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M98.0,152.8 L179.1,162.3 L98.0,171.8 L16.9,162.3 Z" fill="#1B2027" /></g><path d="M7.9,140.0 L98.0,155.3 L98.0,162.3 L7.9,147.0 Z" fill="#16191E" /><path d="M98.0,155.3 L188.1,140.0 L188.1,147.0 L98.0,162.3 Z" fill="#0E1116" /><path d="M98.0,124.7 L188.1,140.0 L98.0,155.3 L7.9,140.0 Z" fill="#252B33" /><path d="M98.0,124.7 L188.1,140.0 L98.0,155.3 L7.9,140.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M7.9,147.0 L98.0,162.3 L188.1,147.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M104.0,115.5 L190.7,141.0 L104.0,166.5 L17.3,141.0 Z" fill="#1B2027" /></g><g transform="translate(98,135) skewX(-2.0)"><rect x="-82.0" y="-113.0" width="170.0" height="116.0" rx="8" fill="#0B0E12" /><rect x="-85.0" y="-116.0" width="170.0" height="116.0" rx="8" fill="#16191E" /><rect x="-85.0" y="-116.0" width="170.0" height="116.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-85.0,-97.0 L-85.0,-109.0 Q-85.0,-116.0 -78.0,-116.0 L78.0,-116.0 Q85.0,-116.0 85.0,-109.0 L85.0,-97.0 Z" fill="#1E232A"/><rect x="-85.0" y="-103.0" width="170.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-72.0" cy="-106.5" r="3" fill="#F2731F"/><text x="-63.0" y="-103.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Actions</text><text x="75.0" y="-103.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">main</text><circle cx="-71.0" cy="-86.5" r="2.6" fill="#3FBF7F"/><rect x="-63.0" y="-89.0" width="78.0" height="5.0" rx="1.4" fill="#333B45" /><text x="75.0" y="-84.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:04</text><circle cx="-71.0" cy="-71.5" r="2.6" fill="#3FBF7F"/><rect x="-63.0" y="-74.0" width="104.0" height="5.0" rx="1.4" fill="#333B45" /><text x="75.0" y="-69.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:11</text><circle cx="-71.0" cy="-56.5" r="2.6" fill="#3FBF7F"/><rect x="-63.0" y="-59.0" width="62.0" height="5.0" rx="1.4" fill="#333B45" /><text x="75.0" y="-54.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:38</text><circle cx="-71.0" cy="-41.5" r="2.6" fill="#F2A33C"/><rect x="-63.0" y="-44.0" width="88.0" height="5.0" rx="1.4" fill="#333B45" /><text x="75.0" y="-39.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">0:19</text><rect x="-77.0" y="-18.0" width="154.0" height="1.0" rx="0" fill="#2C333C" /><text x="-73.0" y="-3.0" font-size="6.6" fill="#3FBF7F" font-family="inherit">build and test</text><text x="73.0" y="-3.0" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">1m 12s</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M292.0,152.8 L373.1,162.3 L292.0,171.8 L210.9,162.3 Z" fill="#1B2027" /></g><path d="M201.9,140.0 L292.0,155.3 L292.0,162.3 L201.9,147.0 Z" fill="#16191E" /><path d="M292.0,155.3 L382.1,140.0 L382.1,147.0 L292.0,162.3 Z" fill="#0E1116" /><path d="M292.0,124.7 L382.1,140.0 L292.0,155.3 L201.9,140.0 Z" fill="#252B33" /><path d="M292.0,124.7 L382.1,140.0 L292.0,155.3 L201.9,140.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M201.9,147.0 L292.0,162.3 L382.1,147.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M298.0,115.5 L384.7,141.0 L298.0,166.5 L211.3,141.0 Z" fill="#1B2027" /></g><g transform="translate(292,135) skewX(-2.0)"><rect x="-82.0" y="-113.0" width="170.0" height="116.0" rx="8" fill="#0B0E12" /><rect x="-85.0" y="-116.0" width="170.0" height="116.0" rx="8" fill="#16191E" /><rect x="-85.0" y="-116.0" width="170.0" height="116.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-85.0,-97.0 L-85.0,-109.0 Q-85.0,-116.0 -78.0,-116.0 L78.0,-116.0 Q85.0,-116.0 85.0,-109.0 L85.0,-97.0 Z" fill="#1E232A"/><rect x="-85.0" y="-103.0" width="170.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-72.0" cy="-106.5" r="3" fill="#F2731F"/><text x="-63.0" y="-103.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Images</text><text x="75.0" y="-103.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">local</text><rect x="-75.0" y="-94.0" width="11.0" height="11.0" rx="2" fill="#2E3540" /><rect x="-72.5" y="-91.5" width="6.0" height="6.0" rx="1" fill="#2F7DF6" /><text x="-58.0" y="-85.0" font-size="7" fill="#C9D2DE" font-family="inherit">api<tspan fill="#78838F">:1.4.2</tspan></text><text x="75.0" y="-85.0" font-size="6.4" fill="#78838F" text-anchor="end" font-family="inherit">82 MB</text><rect x="-75.0" y="-75.0" width="11.0" height="11.0" rx="2" fill="#2E3540" /><rect x="-72.5" y="-72.5" width="6.0" height="6.0" rx="1" fill="#2F7DF6" /><text x="-58.0" y="-66.0" font-size="7" fill="#C9D2DE" font-family="inherit">worker<tspan fill="#78838F">:1.4.2</tspan></text><text x="75.0" y="-66.0" font-size="6.4" fill="#78838F" text-anchor="end" font-family="inherit">61 MB</text><rect x="-75.0" y="-56.0" width="11.0" height="11.0" rx="2" fill="#2E3540" /><rect x="-72.5" y="-53.5" width="6.0" height="6.0" rx="1" fill="#2F7DF6" /><text x="-58.0" y="-47.0" font-size="7" fill="#C9D2DE" font-family="inherit">nginx<tspan fill="#78838F">:1.27</tspan></text><text x="75.0" y="-47.0" font-size="6.4" fill="#78838F" text-anchor="end" font-family="inherit">48 MB</text><rect x="-75.0" y="-24.0" width="150.0" height="6.0" rx="3" fill="#262D36" /><rect x="-75.0" y="-24.0" width="102.0" height="6.0" rx="3" fill="#2F7DF6" /><text x="-75.0" y="-4.0" font-size="6.4" fill="#78838F" font-family="inherit">pulling manifest · 68%</text></g></g><g class="st"><g filter="url(#soft9)" opacity="0.2"><path d="M190.0,847.6 L310.2,861.7 L190.0,875.7 L69.8,861.7 Z" fill="#1B2027" /></g><path d="M56.4,832.0 L190.0,854.7 L190.0,861.7 L56.4,839.0 Z" fill="#16191E" /><path d="M190.0,854.7 L323.6,832.0 L323.6,839.0 L190.0,861.7 Z" fill="#0E1116" /><path d="M190.0,809.3 L323.6,832.0 L190.0,854.7 L56.4,832.0 Z" fill="#252B33" /><path d="M190.0,809.3 L323.6,832.0 L190.0,854.7 L56.4,832.0 Z" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><path d="M56.4,839.0 L190.0,861.7 L323.6,839.0 Z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1"/><g filter="url(#soft12)" opacity="0.16"><path d="M196.0,795.2 L324.5,833.0 L196.0,870.8 L67.5,833.0 Z" fill="#1B2027" /></g><g transform="translate(190,827) skewX(-2.0)"><rect x="-123.0" y="-109.0" width="252.0" height="112.0" rx="8" fill="#0B0E12" /><rect x="-126.0" y="-112.0" width="252.0" height="112.0" rx="8" fill="#16191E" /><rect x="-126.0" y="-112.0" width="252.0" height="112.0" rx="8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/><path d="M-126.0,-93.0 L-126.0,-105.0 Q-126.0,-112.0 -119.0,-112.0 L119.0,-112.0 Q126.0,-112.0 126.0,-105.0 L126.0,-93.0 Z" fill="#1E232A"/><rect x="-126.0" y="-99.0" width="252.0" height="6.0" rx="0" fill="#1E232A" /><circle cx="-113.0" cy="-102.5" r="3" fill="#F2731F"/><text x="-104.0" y="-99.4" font-size="7.4" fill="#C9D2DE" font-family="inherit" letter-spacing=".02em">Grafana</text><text x="116.0" y="-99.4" font-size="6.6" fill="#78838F" text-anchor="end" font-family="inherit">SLO</text><rect x="-114.0" y="-33.7" width="8.0" height="17.7" rx="2" fill="#2F7DF6" /><rect x="-101.0" y="-43.0" width="8.0" height="27.0" rx="2" fill="#F2731F" /><rect x="-88.0" y="-38.9" width="8.0" height="22.9" rx="2" fill="#2F7DF6" /><rect x="-75.0" y="-51.4" width="8.0" height="35.4" rx="2" fill="#F2731F" /><rect x="-62.0" y="-46.2" width="8.0" height="30.2" rx="2" fill="#2F7DF6" /><path d="M-42.0,-24.0 L-30.0,-42.0 L-18.0,-32.0 L-6.0,-56.0" fill="none" stroke="#FF9450" stroke-width="1.8" stroke-linejoin="round"/><text x="114.0" y="-78.0" font-size="11" fill="#C9D2DE" text-anchor="end" font-family="inherit">99.5%</text><text x="114.0" y="-68.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">availability</text><text x="114.0" y="-52.0" font-size="11" fill="#C9D2DE" text-anchor="end" font-family="inherit">43</text><text x="114.0" y="-42.0" font-size="6" fill="#78838F" text-anchor="end" font-family="inherit">alert rules</text></g></g><g filter="url(#soft9)" opacity="0.24"><path d="M10.0,129.5 L21.0,135.0 L10.0,140.5 L-1.0,135.0 Z" fill="#1B2027" /></g><path d="M-1.0,118.2 L10.0,123.7 L10.0,136.5 L-1.0,131.0 Z" fill="#14181D" /><path d="M10.0,123.7 L21.0,118.2 L21.0,131.0 L10.0,136.5 Z" fill="#0B0E12" /><path d="M10.0,112.7 L21.0,118.2 L10.0,123.7 L-1.0,118.2 Z" fill="#1E232A" /><path d="M10.0,112.7 L21.0,118.2 L10.0,123.7 L-1.0,118.2 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M380.0,129.5 L391.0,135.0 L380.0,140.5 L369.0,135.0 Z" fill="#1B2027" /></g><path d="M369.0,118.2 L380.0,123.7 L380.0,136.5 L369.0,131.0 Z" fill="#14181D" /><path d="M380.0,123.7 L391.0,118.2 L391.0,131.0 L380.0,136.5 Z" fill="#0B0E12" /><path d="M380.0,112.7 L391.0,118.2 L380.0,123.7 L369.0,118.2 Z" fill="#1E232A" /><path d="M380.0,112.7 L391.0,118.2 L380.0,123.7 L369.0,118.2 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M34.0,821.5 L45.0,827.0 L34.0,832.5 L23.0,827.0 Z" fill="#1B2027" /></g><path d="M23.0,810.2 L34.0,815.7 L34.0,828.5 L23.0,823.0 Z" fill="#14181D" /><path d="M34.0,815.7 L45.0,810.2 L45.0,823.0 L34.0,828.5 Z" fill="#0B0E12" /><path d="M34.0,804.7 L45.0,810.2 L34.0,815.7 L23.0,810.2 Z" fill="#1E232A" /><path d="M34.0,804.7 L45.0,810.2 L34.0,815.7 L23.0,810.2 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g filter="url(#soft9)" opacity="0.24"><path d="M352.0,821.5 L363.0,827.0 L352.0,832.5 L341.0,827.0 Z" fill="#1B2027" /></g><path d="M341.0,810.2 L352.0,815.7 L352.0,828.5 L341.0,823.0 Z" fill="#14181D" /><path d="M352.0,815.7 L363.0,810.2 L363.0,823.0 L352.0,828.5 Z" fill="#0B0E12" /><path d="M352.0,804.7 L363.0,810.2 L352.0,815.7 L341.0,810.2 Z" fill="#1E232A" /><path d="M352.0,804.7 L363.0,810.2 L352.0,815.7 L341.0,810.2 Z" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1"/><g transform="translate(196,829) scale(0.78) translate(-196,-829)"><g filter="url(#soft9)" opacity="0.28"><path d="M196.0,824.0 L244.0,847.0 L196.0,870.0 L148.0,847.0 Z" fill="#1B2027" /></g><ellipse cx="196" cy="829" rx="34" ry="17" fill="none" stroke="#F2731F" stroke-width="5"/><ellipse cx="196" cy="823" rx="34" ry="17" fill="none" stroke="#FF9450" stroke-width="1.4" opacity=".6"/><circle cx="196" cy="813" r="26" fill="url(#hubGlow)"/><circle cx="196" cy="813" r="12" fill="url(#hubBall)"/><circle cx="192" cy="808" r="3.4" fill="#BFD8FF" opacity=".85"/></g></svg></div>
 
     <div class="wrap hero-inner">
       <p class="eyebrow">Cloud / DevOps Engineer</p>
       <h1 id="hero-title"><span class="w" style="--i:0">Ahmed</span> <span class="w" style="--i:1">Ibrahim</span> <span class="w" style="--i:2">Elodamy</span></h1>
-      <p class="lede">I build the pipelines, the infrastructure as code, and the monitoring that tells you when it breaks.</p>
-      <p class="place">Cairo, Egypt · open to remote</p>
+      <div class="who" role="group" aria-label="Choose who you are">
+        <button type="button" class="who-btn" data-aud-set="recruiter" aria-pressed="true">Recruiter</button>
+        <button type="button" class="who-btn" data-aud-set="engineer" aria-pressed="false">Engineer</button>
+        <button type="button" class="who-btn" data-aud-set="founder" aria-pressed="false">Founder</button>
+      </div>
+      <p class="lede" data-aud-copy="recruiter">I build the pipelines, the infrastructure as code, and the monitoring that tells you when it breaks.</p>
+      <p class="lede" data-aud-copy="engineer">Terraform for every layer, GitOps with ArgoCD, and Prometheus burn-rate alerting on top. Every repo behind this page is linked.</p>
+      <p class="lede" data-aud-copy="founder">Infrastructure, deploy pipeline and monitoring, built end to end by one person, from the VPC up to the dashboards on call.</p>
+      <p class="hero-proof"><span><b>3</b>services in production</span><span><b>43</b>alert rules</span><span><b>99.5%</b>availability SLO</span></p>
+      <p class="place">Cairo, Egypt</p>
       <div class="actions">
         <a class="btn btn-primary" href="#projects">View projects</a>
         <a class="btn" href="https://github.com/ahmed15-apt" rel="noopener">GitHub</a>
@@ -68,13 +88,46 @@
     </div>
   </section>
 
+
+  <section id="about" class="wrap section about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="about-stage">
+      <article class="about-card reveal">
+        <div class="about-head">
+          <span class="about-avatar"><img src="assets/ahmed.jpg" alt="Ahmed Ibrahim Elodamy" width="56" height="56" decoding="async"></span>
+          <div class="about-id">
+            <h3>Ahmed Ibrahim Elodamy</h3>
+            <p class="about-role">Cloud / DevOps Engineer | Cairo, Egypt</p>
+          </div>
+        </div>
+        <p class="about-bio">Cloud and DevOps engineer in Cairo. I work on GCP infrastructure and deployment workflows, and I built everything on this page to go deeper than the job goes: Kubernetes platforms, Terraform stacks, and the observability that catches what I miss. What I care about is systems that explain themselves when they break.</p>
+        <ul class="about-proof">
+          <li><b>4</b><span>projects on this page</span></li>
+          <li><b>3</b><span>services on Kubernetes</span></li>
+          <li><b>4</b><span>Grafana dashboards</span></li>
+        </ul>
+        <div class="about-actions">
+          <a class="btn btn-primary" href="mailto:ahmed.elodamy15@gmail.com">Get in touch</a>
+          <a class="btn" href="https://github.com/ahmed15-apt" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="projects" class="wrap section" aria-labelledby="projects-title">
     <h2 id="projects-title">Projects</h2>
     <p class="section-note">Real builds, drawn from their actual topology rather than decoration. Repositories are linked where they are public.</p>
 
-    <article class="card reveal">
+    <ol class="proj-index" aria-label="Jump to a project">
+      <li><a href="#p1"><span class="no">01</span><span class="nm">SRE Agent Platform</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="#p2"><span class="no">02</span><span class="nm">Units Task — CRUD API on Amazon EKS</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="#p3"><span class="no">03</span><span class="nm">Production-Grade Cloud Platform on AWS</span><span class="ar" aria-hidden="true">→</span></a></li>
+      <li><a href="#p4"><span class="no">04</span><span class="nm">Automated Nexus Repository &amp; Private Registry</span><span class="ar" aria-hidden="true">→</span></a></li>
+    </ol>
+
+    <article class="card reveal" id="p1">
       <div class="card-body">
-        <p class="card-kicker">SRE · GitOps · Observability</p>
+        <p class="card-kicker"><span class="card-no">01</span>SRE · GitOps · Observability</p>
         <h3>SRE Agent Platform</h3>
         <p>
           Three services - an nginx web tier, a FastAPI api and a Redis-backed worker - on k3d,
@@ -88,10 +141,10 @@
           returns a structured diagnosis naming the tool behind each piece of evidence.
         </p>
         <dl class="stats">
-          <div class="stat"><dt>Services in the platform</dt><dd><span class="num" data-to="3">3</span><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span></dd></div>
-          <div class="stat"><dt>Alert rules</dt><dd><span class="num" data-to="43">43</span><span class="bar" aria-hidden="true"><span style="--p:86%"></span></span></dd></div>
-          <div class="stat"><dt>Grafana dashboards</dt><dd><span class="num" data-to="4">4</span><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span></dd></div>
-          <div class="stat"><dt>Availability SLO</dt><dd><span class="num">99.5%</span><span class="bar" aria-hidden="true"><span style="--p:99%"></span></span></dd></div>
+          <div class="stat"><dt>Services in the platform</dt><dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span></div>
+          <div class="stat"><dt>Alert rules</dt><dd><span class="num" data-to="43">43</span></dd><span class="bar" aria-hidden="true"><span style="--p:86%"></span></span></div>
+          <div class="stat"><dt>Grafana dashboards</dt><dd><span class="num" data-to="4">4</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span></div>
+          <div class="stat"><dt>Availability SLO</dt><dd><span class="num">99.5%</span></dd><span class="bar" aria-hidden="true"><span style="--p:99%"></span></span></div>
         </dl>
         <ul class="tags" aria-label="Stack">
           <li>Kubernetes</li><li>ArgoCD</li><li>Helm</li><li>Prometheus</li><li>Grafana</li><li>Terraform</li><li>Ansible</li>
@@ -103,22 +156,22 @@
           <title id="d0-title">Topology of the SRE Agent Platform</title>
           <desc id="d0-desc">Kong ingress in front of three services on k3d: an nginx web tier, a FastAPI api and a Redis-backed worker. ArgoCD app-of-apps delivers all of it, Prometheus, Grafana and Loki watch it, and a read-only diagnose agent reads pods and events.</desc>
           <g class="n"><rect x="8" y="4" width="324" height="28" rx="6"/><text x="170" y="22">Kong ingress</text></g>
-          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/>
+          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
           <text class="lbl" x="8" y="58">k3d cluster · delivered by ArgoCD app-of-apps</text>
           <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
           <g class="n"><rect x="14" y="74" width="312" height="26" rx="6"/><text x="170" y="91">nginx web</text></g>
-          <path class="a" pathLength="1" d="M170 100 V 108 M165 103 L170 108 L175 103"/>
+          <path class="a" pathLength="1" d="M170 100 V 108 M165 103 L170 108 L175 103"/><circle class="dflow" r="1.5" style="offset-path:path('M170 100 V 108');--i:2"/>
           <g class="n"><rect x="14" y="109" width="312" height="26" rx="6"/><text x="170" y="126">FastAPI api</text></g>
-          <path class="a" pathLength="1" d="M170 135 V 143 M165 138 L170 143 L175 138"/>
+          <path class="a" pathLength="1" d="M170 135 V 143 M165 138 L170 143 L175 138"/><circle class="dflow" r="1.5" style="offset-path:path('M170 135 V 143');--i:0"/>
           <g class="n"><rect x="14" y="144" width="312" height="26" rx="6"/><text x="170" y="161">Redis-backed worker</text></g>
           <text class="lbl" x="14" y="182">Prometheus · Grafana · Loki · 43 rules · /diagnose</text>
         </svg>
       </figure>
     </article>
 
-    <article class="card reveal">
+    <article class="card reveal" id="p2">
       <div class="card-body">
-        <p class="card-kicker">Solo · AWS · Kubernetes</p>
+        <p class="card-kicker"><span class="card-no">02</span>Solo · AWS · Kubernetes</p>
         <h3><a href="https://github.com/ahmed15-apt/units_task" rel="noopener">Units Task — CRUD API on Amazon EKS</a></h3>
         <p>
           A Node.js CRUD API needed to run with persistent data and no single point of failure.
@@ -128,15 +181,15 @@
         <dl class="stats">
           <div class="stat">
             <dt>MongoDB replica nodes</dt>
-            <dd><span class="num" data-to="3">3</span><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span></dd>
+            <dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span>
           </div>
           <div class="stat">
             <dt>HPA replicas, min to max</dt>
-            <dd><span class="num" data-to="1">1</span><span class="sep" aria-hidden="true">→</span><span class="num" data-to="5">5</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="num" data-to="1">1</span><span class="sep" aria-hidden="true">→</span><span class="num" data-to="5">5</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Availability zones</dt>
-            <dd><span class="num" data-to="2">2</span><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span></dd>
+            <dd><span class="num" data-to="2">2</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span>
           </div>
         </dl>
         <ul class="tags" aria-label="Stack">
@@ -154,19 +207,19 @@
             <rect x="8" y="4" width="324" height="28" rx="6"/>
             <text x="170" y="22">Client / Internet</text>
           </g>
-          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/>
+          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
           <text class="lbl" x="8" y="58">EKS cluster · provisioned by Terraform</text>
           <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
           <g class="n">
             <rect x="14" y="74" width="312" height="28" rx="6"/>
             <text x="170" y="92">ALB Ingress · public subnets</text>
           </g>
-          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/>
+          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
           <g class="n">
             <rect x="14" y="114" width="312" height="28" rx="6"/>
             <text x="170" y="132">Service → API pods ×3 · HPA</text>
           </g>
-          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/>
+          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
           <g class="n">
             <rect x="14" y="156" width="312" height="28" rx="6"/>
             <text x="170" y="174">MongoDB replica set ×3 · EBS</text>
@@ -177,9 +230,9 @@
       </figure>
     </article>
 
-    <article class="card reveal">
+    <article class="card reveal" id="p3">
       <div class="card-body">
-        <p class="card-kicker">Team capstone · NTI DevOps track</p>
+        <p class="card-kicker"><span class="card-no">03</span>Team capstone · NTI DevOps track</p>
         <h3><a href="https://github.com/ahmed15-apt/final-project-NTI" rel="noopener">Production-Grade Cloud Platform on AWS</a></h3>
         <p>
           A capstone that had to survive a security review, not just a demo. CloudFront and WAF at the edge,
@@ -189,19 +242,19 @@
         <dl class="stats">
           <div class="stat">
             <dt>VPC tiers</dt>
-            <dd><span class="num" data-to="3">3</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Secret injection</dt>
-            <dd><span class="word">Vault</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="word">Vault</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Image signing</dt>
-            <dd><span class="word">Cosign</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="word">Cosign</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Admission control</dt>
-            <dd><span class="word">Kyverno</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="word">Kyverno</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
         </dl>
         <ul class="tags" aria-label="Stack">
@@ -219,19 +272,19 @@
             <rect x="60" y="4" width="220" height="28" rx="6"/>
             <text x="170" y="22">CloudFront + AWS WAF</text>
           </g>
-          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/>
+          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
           <text class="lbl" x="8" y="58">AWS VPC · multi-AZ</text>
           <rect class="group" x="4" y="62" width="332" height="142" rx="8"/>
           <g class="n">
             <rect x="14" y="74" width="312" height="28" rx="6"/>
             <text x="170" y="92">Public subnet · ALB</text>
           </g>
-          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/>
+          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
           <g class="n">
             <rect x="14" y="114" width="312" height="28" rx="6"/>
             <text x="170" y="132">Private app · EKS + Kyverno</text>
           </g>
-          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/>
+          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
           <g class="n">
             <rect x="14" y="156" width="312" height="28" rx="6"/>
             <text x="170" y="174">Private data · RDS Postgres + Redis</text>
@@ -242,9 +295,9 @@
       </figure>
     </article>
 
-    <article class="card reveal">
+    <article class="card reveal" id="p4">
       <div class="card-body">
-        <p class="card-kicker">Solo · Ansible · Linux</p>
+        <p class="card-kicker"><span class="card-no">04</span>Solo · Ansible · Linux</p>
         <h3><a href="https://github.com/ahmed15-apt/Automated-Container-Registry-Ansible-Nexus-Linux-" rel="noopener">Automated Nexus Repository &amp; Private Registry</a></h3>
         <p>
           Build artifacts and images were being fetched from the internet on every deploy. One Ansible
@@ -254,19 +307,19 @@
         <dl class="stats">
           <div class="stat">
             <dt>Services on one node</dt>
-            <dd><span class="num" data-to="2">2</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="num" data-to="2">2</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Nexus port</dt>
-            <dd><span class="num" data-to="8081">8081</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="num" data-to="8081">8081</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Registry port</dt>
-            <dd><span class="num" data-to="5000">5000</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="num" data-to="5000">5000</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
           <div class="stat">
             <dt>Run as</dt>
-            <dd><span class="word">systemd, non-root</span><span class="bar" aria-hidden="true"><span></span></span></dd>
+            <dd><span class="word">systemd, non‑root</span></dd><span class="bar" aria-hidden="true"><span></span></span>
           </div>
         </dl>
         <ul class="tags" aria-label="Stack">
@@ -285,7 +338,7 @@
             <text x="60" y="36">Ansible</text>
             <text x="60" y="52">playbook</text>
           </g>
-          <path class="a" pathLength="1" d="M118 40 H 138 M133 35 L139 40 L133 45"/>
+          <path class="a" pathLength="1" d="M118 40 H 138 M133 35 L139 40 L133 45"/><circle class="dflow" r="1.5" style="offset-path:path('M118 40 H 138');--i:1"/>
           <rect class="group" x="144" y="8" width="192" height="116" rx="8"/>
           <text class="lbl" x="154" y="24">Linux worker node</text>
           <g class="n">
@@ -297,7 +350,7 @@
             <text x="240" y="88">Registry :5000</text>
           </g>
           <text class="lbl" x="154" y="116">systemd · non-root</text>
-          <path class="a" pathLength="1" d="M170 126 V 137 M165 132 L170 137 L175 132"/>
+          <path class="a" pathLength="1" d="M170 126 V 137 M165 132 L170 137 L175 132"/><circle class="dflow" r="1.5" style="offset-path:path('M170 126 V 137');--i:2"/>
           <g class="n">
             <rect x="4" y="138" width="332" height="30" rx="6"/>
             <text x="170" y="157">CI builds pull images over the LAN</text>
@@ -306,6 +359,30 @@
         <figcaption>Firewall ports 8081 and 5000 opened by the playbook; Nexus persists across restarts with Restart=on-abort.</figcaption>
       </figure>
     </article>
+  </section>
+
+
+  <section id="gallery" class="wrap section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">The work, drawn</h2>
+    <p class="section-note">The same four topologies at full size, one at a time. Swipe or scroll sideways for the next.</p>
+    <div class="gal">
+      <figure class="gal-slide">
+        <img src="assets/gallery/01-sre-agent-platform.svg" alt="Topology of the SRE Agent Platform: Kong in front of an nginx web tier, a FastAPI api and a Redis-backed worker on k3d. ArgoCD delivers it, Prometheus, Grafana and Loki watch it, and a read-only diagnose agent reads pods and events." loading="lazy" decoding="async">
+        <figcaption><b>01  SRE Agent Platform</b><span>Kong in front of three services on k3d, delivered by ArgoCD app-of-apps, watched by Prometheus, Grafana and Loki, with a read-only diagnose agent.</span></figcaption>
+      </figure>
+      <figure class="gal-slide">
+        <img src="assets/gallery/02-eks-crud-api.svg" alt="Architecture of the EKS CRUD API: internet traffic reaches an ALB and Ingress in public subnets, then a Service and three API pods with a horizontal autoscaler, then a three-node MongoDB replica set on EBS volumes, inside an EKS cluster provisioned by Terraform." loading="lazy" decoding="async">
+        <figcaption><b>02  Units Task — CRUD API on Amazon EKS</b><span>An ALB Ingress in public subnets, a Service and three API pods with an HPA, and a three-node MongoDB replica set on EBS, all provisioned by Terraform.</span></figcaption>
+      </figure>
+      <figure class="gal-slide">
+        <img src="assets/gallery/03-aws-platform-capstone.svg" alt="Architecture of the NTI capstone platform: CloudFront and AWS WAF at the edge; inside a multi-availability-zone VPC a public ALB, private EKS with Kyverno, and private RDS Postgres with Redis. Secrets come from Vault and only signed images run." loading="lazy" decoding="async">
+        <figcaption><b>03  Production-Grade Cloud Platform on AWS</b><span>CloudFront and WAF at the edge, three VPC tiers, EKS and RDS private with no public route, secrets from Vault, only Cosign-signed images admitted.</span></figcaption>
+      </figure>
+      <figure class="gal-slide">
+        <img src="assets/gallery/04-nexus-private-registry.svg" alt="Topology of the Nexus repository and private registry: one Ansible playbook installs Nexus and a Docker registry on a Linux worker node, running as a systemd service under a non-root user with the firewall already open." loading="lazy" decoding="async">
+        <figcaption><b>04  Automated Nexus Repository &amp; Private Registry</b><span>One Ansible playbook installing Sonatype Nexus and a private Docker registry on a Linux node, as a systemd service under a non-root user.</span></figcaption>
+      </figure>
+    </div>
   </section>
 
   <section id="skills" class="wrap section" aria-labelledby="skills-title">
@@ -352,37 +429,37 @@
       <ul class="creds-strip">
         <li>
           <a class="cred" href="https://www.credly.com/badges/3581be8d-230c-4e14-b4fa-ee25c9185dfd" target="_blank" rel="noopener" aria-label="AWS Certified Solutions Architect – Associate, verification on Credly">
-            <span class="cred-iss">AWS</span>
+            <img class="cred-mark cred-mark-aws" src="assets/aws.svg" alt="" width="36" height="22" decoding="async">
             <span class="cred-name">Certified Solutions Architect – Associate</span>
           </a>
         </li>
         <li>
           <a class="cred" href="https://www.credly.com/badges/51f2befe-0554-4402-aeda-29e40af43a9c" target="_blank" rel="noopener" aria-label="AWS Certified Cloud Practitioner, verification on Credly">
-            <span class="cred-iss">AWS</span>
+            <img class="cred-mark cred-mark-aws" src="assets/aws.svg" alt="" width="36" height="22" decoding="async">
             <span class="cred-name">Certified Cloud Practitioner</span>
           </a>
         </li>
         <li>
           <a class="cred" href="https://www.credly.com/badges/89191acb-ccf2-4b57-9606-14d75660ef0e" target="_blank" rel="noopener" aria-label="Google Cloud Associate Cloud Engineer Certification, verification on Credly">
-            <span class="cred-iss">Google Cloud</span>
+            <img class="cred-mark cred-mark-gcp" src="assets/gcp.svg" alt="" width="30" height="26" decoding="async">
             <span class="cred-name">Associate Cloud Engineer Certification</span>
           </a>
         </li>
         <li>
           <a class="cred" href="https://www.credly.com/badges/abdf5dad-da57-41b8-a062-b04909a62e0b" target="_blank" rel="noopener" aria-label="Manage Kubernetes in Google Cloud Skill Badge, verification on Credly">
-            <span class="cred-iss">Google Cloud</span>
+            <img class="cred-mark cred-mark-gcp" src="assets/gcp.svg" alt="" width="30" height="26" decoding="async">
             <span class="cred-name">Manage Kubernetes in Google Cloud Skill Badge</span>
           </a>
         </li>
         <li>
           <a class="cred" href="https://www.credly.com/badges/646e570e-ade9-4c31-8bce-5909d6c81c7c" target="_blank" rel="noopener" aria-label="Red Hat System Administration II (RH134), verification on Credly">
-            <span class="cred-iss">Red Hat</span>
+            <img class="cred-mark cred-mark-redhat" src="assets/redhat.svg" alt="" width="30" height="24" decoding="async">
             <span class="cred-name">System Administration II (RH134)</span>
           </a>
         </li>
         <li>
           <a class="cred" href="https://www.credly.com/badges/23e03d74-8383-4a04-981c-6191aec82cf7" target="_blank" rel="noopener" aria-label="Red Hat System Administration I (RH124), verification on Credly">
-            <span class="cred-iss">Red Hat</span>
+            <img class="cred-mark cred-mark-redhat" src="assets/redhat.svg" alt="" width="30" height="24" decoding="async">
             <span class="cred-name">System Administration I (RH124)</span>
           </a>
         </li>
@@ -394,16 +471,15 @@
     <h2 id="contact-title">Contact</h2>
     <p class="section-note">Fastest route is email. I answer within a day.</p>
     <ul class="contact-list reveal">
-      <li><span class="k">Email</span><a href="mailto:ahmed.elodamy15@gmail.com">ahmed.elodamy15@gmail.com</a></li>
-      <li><span class="k">GitHub</span><a href="https://github.com/ahmed15-apt" rel="noopener">github.com/ahmed15-apt</a></li>
-      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/ahmed-ibrahim-elodamy-86a719244" rel="noopener">in/ahmed-ibrahim-elodamy</a></li>
+      <li><img class="cmark cmark-e" src="assets/icon-email.svg" width="26" height="20" alt=""><span class="vh">Email</span><a href="mailto:ahmed.elodamy15@gmail.com">ahmed.elodamy15@gmail.com</a></li>
+      <li><img class="cmark cmark-gh" src="assets/icon-github.svg" width="21" height="21" alt=""><span class="vh">GitHub</span><a href="https://github.com/ahmed15-apt" rel="noopener">github.com/ahmed15-apt</a></li>
+      <li><img class="cmark cmark-li" src="assets/icon-linkedin.svg" width="20" height="20" alt=""><span class="vh">LinkedIn</span><a href="https://www.linkedin.com/in/ahmed-ibrahim-elodamy-86a719244" rel="noopener">in/ahmed-ibrahim-elodamy</a></li>
     </ul>
   </section>
 </main>
 
 <footer class="wrap foot">
   <p>Ahmed Ibrahim Elodamy · <span>2026</span></p>
-  <p>Static HTML and CSS. No trackers, no build step.</p>
 </footer>
 <script>
 /* Everything here is opt-in through the classes set in head. One
@@ -516,6 +592,29 @@
   function centre() { tx = 0; ty = 0; kick(); }
   document.addEventListener('pointerout', function (e) { if (!e.relatedTarget) centre(); });
   window.addEventListener('blur', centre);
+})();
+</script>
+
+<script>
+/* Audience switcher. The chosen audience lives on <html data-aud>, so the CSS
+   swaps one line of hero copy and nothing else. The choice is kept for the
+   session; with JavaScript off the switcher is hidden and the default copy
+   stands. */
+(function () {
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('[data-aud-set]');
+  if (!btns.length) return;
+  var apply = function (v, keep) {
+    root.setAttribute('data-aud', v);
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-aud-set') === v ? 'true' : 'false');
+    }
+    if (keep) { try { sessionStorage.setItem('aud', v); } catch (e) {} }
+  };
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () { apply(this.getAttribute('data-aud-set'), true); });
+  }
+  apply(root.getAttribute('data-aud') || 'recruiter', false);
 })();
 </script>
 </body>

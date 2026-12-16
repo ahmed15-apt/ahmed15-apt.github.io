@@ -1,0 +1,26 @@
+<svg viewBox="0 0 340 180" role="img" aria-labelledby="d3-title d3-desc" xmlns="http://www.w3.org/2000/svg"><style>.n rect{fill:#141a22;stroke:#2c3644;stroke-width:1}.n text{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;font-size:11px;fill:#d3dee9;text-anchor:middle}.group{fill:none;stroke:#33404f;stroke-width:1;stroke-dasharray:4 4}.a{stroke:#4a5a6b;stroke-width:1.2;fill:none}.lbl{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;font-size:9px;fill:#8b9aa9;letter-spacing:.02em}</style>
+          <title id="d3-title">Architecture of the automated Nexus and registry setup</title>
+          <desc id="d3-desc">An Ansible control node runs a playbook against a Linux worker node, which hosts Sonatype Nexus on port 8081 and a private Docker registry on port 5000 as systemd services. Builds then pull images over the local network.</desc>
+          <g class="n">
+            <rect x="4" y="18" width="112" height="44" rx="6"/>
+            <text x="60" y="36">Ansible</text>
+            <text x="60" y="52">playbook</text>
+          </g>
+          <path class="a" pathLength="1" d="M118 40 H 138 M133 35 L139 40 L133 45"/><circle class="dflow" r="1.5" style="offset-path:path('M118 40 H 138');--i:1"/>
+          <rect class="group" x="144" y="8" width="192" height="116" rx="8"/>
+          <text class="lbl" x="154" y="24">Linux worker node</text>
+          <g class="n">
+            <rect x="154" y="32" width="172" height="28" rx="6"/>
+            <text x="240" y="50">Nexus :8081</text>
+          </g>
+          <g class="n">
+            <rect x="154" y="70" width="172" height="28" rx="6"/>
+            <text x="240" y="88">Registry :5000</text>
+          </g>
+          <text class="lbl" x="154" y="116">systemd · non-root</text>
+          <path class="a" pathLength="1" d="M170 126 V 137 M165 132 L170 137 L175 132"/><circle class="dflow" r="1.5" style="offset-path:path('M170 126 V 137');--i:2"/>
+          <g class="n">
+            <rect x="4" y="138" width="332" height="30" rx="6"/>
+            <text x="170" y="157">CI builds pull images over the LAN</text>
+          </g>
+        </svg>

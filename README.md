@@ -51,7 +51,7 @@ selected.
 ## Motion
 
 Everything animated is opt-in: a small script in `<head>` adds `.motion` (scroll
-reveals, headline, counters, aurora) and `.par` (pointer response) to `<html>`,
+reveals, headline, counters) and `.par` (pointer response) to `<html>`,
 and neither is added when the visitor asks for reduced motion. `.par` is also
 limited to fine pointers, so phones never move with a touch. With JavaScript off
 the page is complete and static; nothing is hidden waiting for a script.
@@ -62,25 +62,28 @@ the page is complete and static; nothing is hidden waiting for a script.
   The real value is in the HTML, so it is correct without JavaScript.
 - Cards, tags and bars: one IntersectionObserver adds `.in`; delays come from
   `--i`, which the script writes on each card and each tag.
-- Aurora: three pre-blurred radial gradients plus a faint dot grid, animated with
-  `transform` only, clipped by the hero's `overflow: hidden`.
-- Floating objects: nine inline-SVG wireframes of tools he actually runs
-  (Kubernetes wheel, agent bot, Terraform hexagon, git graph, Prometheus flame,
-  ArgoCD sync loop, cloud, Docker grid, Vault shield), in `.objects` inside the
-  hero. Each has a size, a position and its own animation in one CSS block; three
-  depths set opacity and blur (`.near`, `.mid`, `.far`), and `drift-a` to `drift-d`
-  with different durations and negative delays keep them out of sync. They are
-  decorative only: `aria-hidden`, `pointer-events: none`, no fills except the git
-  node dots. If you move or resize one, check it against the hero text line boxes
-  at a few points in its cycle, because a stroke behind the stack line is the one
-  thing that breaks the contrast budget.
+- The hero itself does not animate. It is a light isometric scene drawn as inline
+  SVG: a pale ground, six dark UI panels on thin plates riding one orange ribbon,
+  and his name in open ground between the two runs. Two drawings live in the
+  markup, a wide six-station one and a narrow three-station one, and a media
+  query picks one. Nothing is fetched, and with JavaScript off the scene is
+  complete, because nothing in it depends on a script.
+- The ground is painted by CSS on `.hero`, not by the SVG, and its gradient runs
+  from the scene's light grey down to the page's own `#0A0C10` over the last
+  quarter of the hero. That is what carries the light hero into the dark page
+  without a seam, at any hero height.
+- Between 560px and 1299px the wide drawing hides its panels and leaves the two
+  ribbon runs, because at that width the panels come out around 110px wide and
+  stop being readable. Below 560px the narrow drawing is used instead, and below
+  360px it drops its panels for the same reason.
 - Pointer: one `pointermove` listener writes `--mx` / `--my` (-1..1 from the
   viewport centre) on `:root` at most once per frame, after a short lerp. The
-  hero text moves up to 4px, tags 3px, the aurora blobs 18px, and the cards tilt
+  hero text moves up to 4px, tags 3px, and the cards tilt
   up to 2.5 degrees. The card glow reads `--gx` / `--gy`, written by the same
   frame.
-- Everything above is off under `prefers-reduced-motion: reduce`; the dot grid is
-  removed entirely.
+- Everything above is off under `prefers-reduced-motion: reduce`.
 
-Body text clears WCAG AA against the brightest point of the moving background
-(measured: 5.0:1 for the dimmest hero line, 5.4:1 for the stack line).
+Body text clears WCAG AA against the lightest point of the hero ground it sits on
+(measured: 14.5:1 for the headline, 7.6:1 for the lede, 5.5:1 for the tech strip
+and the location line, 4.8:1 for the green eyebrow, 5.1:1 for the primary
+button's label).
