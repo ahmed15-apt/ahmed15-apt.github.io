@@ -27,6 +27,27 @@
 </script>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <!-- Lucide line icons (ISC), inline so the page still makes no
+       network requests. Stroke and colour come from CSS. -->
+  <defs>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" /> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" /></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
+    <symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol>
+    <symbol id="i-container" viewBox="0 0 24 24"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" /> <path d="M10 21.9V14L2.1 9.1" /> <path d="m10 14 11.9-6.9" /> <path d="M14 19.8v-8.1" /> <path d="M18 17.5V9.4" /></symbol>
+    <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
@@ -85,7 +106,6 @@
     </div>
   </section>
 
-
   <section id="about" class="wrap section about" aria-labelledby="about-title">
     <h2 id="about-title">About</h2>
     <div class="about-stage">
@@ -122,263 +142,261 @@
       <li><a href="#p4"><span class="no">04</span><span class="nm">Automated Nexus Repository &amp; Private Registry</span><span class="ar" aria-hidden="true">→</span></a></li>
     </ol>
 
-    <article class="card reveal" id="p1">
-      <div class="card-body">
-        <p class="card-kicker"><span class="card-no">01</span>SRE · GitOps · Observability</p>
-        <h3>SRE Agent Platform</h3>
-        <p>
-          Three services - an nginx web tier, a FastAPI api and a Redis-backed worker - on k3d,
-          delivered by ArgoCD app-of-apps and an ApplicationSet per environment. The GitOps repo
-          carries the Helm library charts, Prometheus, Grafana and Loki, four dashboards,
-          43 alert rules, Kyverno and Falco policies, Kong and the Terraform that builds it.
-        </p>
-        <p class="card-hard">
-          The hard part was holding a 99.5% availability SLO and a 95%-under-300ms latency SLO with
-          Google burn-rate alerting, and a read-only /diagnose agent that reads pods and events and
-          returns a structured diagnosis naming the tool behind each piece of evidence.
-        </p>
-        <dl class="stats">
-          <div class="stat"><dt>Services in the platform</dt><dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span></div>
-          <div class="stat"><dt>Alert rules</dt><dd><span class="num" data-to="43">43</span></dd><span class="bar" aria-hidden="true"><span style="--p:86%"></span></span></div>
-          <div class="stat"><dt>Grafana dashboards</dt><dd><span class="num" data-to="4">4</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span></div>
-          <div class="stat"><dt>Availability SLO</dt><dd><span class="num">99.5%</span></dd><span class="bar" aria-hidden="true"><span style="--p:99%"></span></span></div>
-        </dl>
-        <ul class="tags" aria-label="Stack">
-          <li>Kubernetes</li><li>ArgoCD</li><li>Helm</li><li>Prometheus</li><li>Grafana</li><li>Terraform</li><li>Ansible</li>
-        </ul>
-        <p class="card-links"><span class="link-pending">Repository link coming - not pushed yet</span></p>
+    <div class="proj-rail">
+      <div class="proj-track" id="proj-track" tabindex="0" role="group"
+           aria-label="Projects, one card at a time">
+        <article class="card reveal" id="p1">
+          <div class="card-body">
+            <p class="card-kicker"><span class="card-no">01</span>SRE · GitOps · Observability</p>
+            <h3>SRE Agent Platform</h3>
+            <p>
+              Three services - an nginx web tier, a FastAPI api and a Redis-backed worker - on k3d,
+              delivered by ArgoCD app-of-apps and an ApplicationSet per environment. The GitOps repo
+              carries the Helm library charts, Prometheus, Grafana and Loki, four dashboards,
+              43 alert rules, Kyverno and Falco policies, Kong and the Terraform that builds it.
+            </p>
+            <p class="card-hard">
+              The hard part was holding a 99.5% availability SLO and a 95%-under-300ms latency SLO with
+              Google burn-rate alerting, and a read-only /diagnose agent that reads pods and events and
+              returns a structured diagnosis naming the tool behind each piece of evidence.
+            </p>
+            <dl class="stats">
+              <div class="stat"><dt>Services in the platform</dt><dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span></div>
+              <div class="stat"><dt>Alert rules</dt><dd><span class="num" data-to="43">43</span></dd><span class="bar" aria-hidden="true"><span style="--p:86%"></span></span></div>
+              <div class="stat"><dt>Grafana dashboards</dt><dd><span class="num" data-to="4">4</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span></div>
+              <div class="stat"><dt>Availability SLO</dt><dd><span class="num">99.5%</span></dd><span class="bar" aria-hidden="true"><span style="--p:99%"></span></span></div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>Kubernetes</li><li>ArgoCD</li><li>Helm</li><li>Prometheus</li><li>Grafana</li><li>Terraform</li><li>Ansible</li>
+            </ul>
+            <p class="card-links"><span class="link-pending">Repository link coming - not pushed yet</span></p>
+
+         </div>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 204" role="img" aria-labelledby="d0-title d0-desc">
+              <title id="d0-title">Topology of the SRE Agent Platform</title>
+              <desc id="d0-desc">Kong ingress in front of three services on k3d: an nginx web tier, a FastAPI api and a Redis-backed worker. ArgoCD app-of-apps delivers all of it, Prometheus, Grafana and Loki watch it, and a read-only diagnose agent reads pods and events.</desc>
+              <g class="n"><rect x="8" y="4" width="324" height="28" rx="6"/><use class="ico" href="#i-network" x="17.0" y="10.5" width="15" height="15"/><text x="181.0" y="22">Kong ingress</text></g>
+              <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><path class="aflow" pathLength="1" d="M170 32 V 45"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
+              <text class="lbl" x="8" y="58">k3d cluster · delivered by ArgoCD app-of-apps</text>
+              <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
+              <g class="n"><rect x="14" y="74" width="312" height="26" rx="6"/><use class="ico" href="#i-server" x="23.0" y="79.5" width="15" height="15"/><text x="181.0" y="91">nginx web</text></g>
+              <path class="a" pathLength="1" d="M170 100 V 108 M165 103 L170 108 L175 103"/><path class="aflow" pathLength="1" d="M170 100 V 108"/><circle class="dflow" r="1.5" style="offset-path:path('M170 100 V 108');--i:2"/>
+              <g class="n"><rect x="14" y="109" width="312" height="26" rx="6"/><use class="ico" href="#i-braces" x="23.0" y="114.5" width="15" height="15"/><text x="181.0" y="126">FastAPI api</text></g>
+              <path class="a" pathLength="1" d="M170 135 V 143 M165 138 L170 143 L175 138"/><path class="aflow" pathLength="1" d="M170 135 V 143"/><circle class="dflow" r="1.5" style="offset-path:path('M170 135 V 143');--i:0"/>
+              <g class="n"><rect x="14" y="144" width="312" height="26" rx="6"/><use class="ico" href="#i-cpu" x="23.0" y="149.5" width="15" height="15"/><text x="181.0" y="161">Redis-backed worker</text></g>
+              <text class="lbl" x="14" y="182">Prometheus · Grafana · Loki · 43 rules · /diagnose</text>
+            </svg>
+          </figure>
+        <a class="card-diagram" href="diagrams/sre-agent-platform.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
+        </article>
+
+        <article class="card reveal" id="p2">
+          <div class="card-body">
+            <p class="card-kicker"><span class="card-no">02</span>Solo · AWS · Kubernetes</p>
+            <h3><a href="https://github.com/ahmed15-apt/units_task" rel="noopener">Units Task — CRUD API on Amazon EKS</a></h3>
+            <p>
+              A Node.js CRUD API needed to run with persistent data and no single point of failure.
+              It runs on EKS with a three-node MongoDB replica set on EBS volumes, behind an ALB Ingress,
+              with every piece of AWS infrastructure provisioned by Terraform.
+            </p>
+            <dl class="stats">
+              <div class="stat">
+                <dt>MongoDB replica nodes</dt>
+                <dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span>
+              </div>
+              <div class="stat">
+                <dt>HPA replicas, min to max</dt>
+                <dd><span class="num" data-to="1">1</span><span class="sep" aria-hidden="true">→</span><span class="num" data-to="5">5</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Availability zones</dt>
+                <dd><span class="num" data-to="2">2</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>AWS EKS</li><li>Terraform</li><li>Kubernetes</li><li>MongoDB</li><li>Docker</li><li>Node.js</li><li>ALB Ingress</li><li>HPA</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/ahmed15-apt/units_task" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+            </p>
+
+         </div>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 204" role="img" aria-labelledby="d1-title d1-desc">
+              <title id="d1-title">Architecture of the EKS CRUD API</title>
+              <desc id="d1-desc">Traffic from the internet reaches an AWS load balancer and Ingress in public subnets, then a Kubernetes Service and three API pods with a horizontal autoscaler, then a three-node MongoDB replica set on EBS volumes. All of it sits inside an EKS cluster provisioned by Terraform.</desc>
+              <g class="n">
+                <rect x="8" y="4" width="324" height="28" rx="6"/><use class="ico" href="#i-globe" x="17.0" y="10.5" width="15" height="15"/>
+                <text x="181.0" y="22">Client / Internet</text>
+              </g>
+              <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><path class="aflow" pathLength="1" d="M170 32 V 45"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
+              <text class="lbl" x="8" y="58">EKS cluster · provisioned by Terraform</text>
+              <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
+              <g class="n">
+                <rect x="14" y="74" width="312" height="28" rx="6"/><use class="ico" href="#i-network" x="23.0" y="80.5" width="15" height="15"/>
+                <text x="181.0" y="92">ALB Ingress · public subnets</text>
+              </g>
+              <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><path class="aflow" pathLength="1" d="M170 102 V 113"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
+              <g class="n">
+                <rect x="14" y="114" width="312" height="28" rx="6"/><use class="ico" href="#i-boxes" x="23.0" y="120.5" width="15" height="15"/>
+                <text x="181.0" y="132">Service → API pods ×3 · HPA</text>
+              </g>
+              <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><path class="aflow" pathLength="1" d="M170 142 V 153"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
+              <g class="n">
+                <rect x="14" y="156" width="312" height="28" rx="6"/><use class="ico" href="#i-database" x="23.0" y="162.5" width="15" height="15"/>
+                <text x="181.0" y="174">MongoDB replica set ×3 · EBS</text>
+              </g>
+              <text class="lbl" x="14" y="194">2 AZs · self-healing · private nodes</text>
+            </svg>
+            <figcaption>Terraform builds the VPC, subnets, NAT gateway, cluster and node group; kubectl only applies workloads.</figcaption>
+          </figure>
+        <a class="card-diagram" href="diagrams/units-task.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
+        </article>
+
+        <article class="card reveal" id="p3">
+          <div class="card-body">
+            <p class="card-kicker"><span class="card-no">03</span>Team capstone · NTI DevOps track</p>
+            <h3><a href="https://github.com/ahmed15-apt/final-project-NTI" rel="noopener">Production-Grade Cloud Platform on AWS</a></h3>
+            <p>
+              A capstone that had to survive a security review, not just a demo. CloudFront and WAF at the edge,
+              EKS in private subnets, RDS Postgres and Redis with no public route, secrets injected by Vault,
+              and only Cosign-signed images admitted by Kyverno.
+            </p>
+            <dl class="stats">
+              <div class="stat">
+                <dt>VPC tiers</dt>
+                <dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Secret injection</dt>
+                <dd><span class="word">Vault</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Image signing</dt>
+                <dd><span class="word">Cosign</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Admission control</dt>
+                <dd><span class="word">Kyverno</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>AWS</li><li>EKS</li><li>Terraform</li><li>Vault</li><li>Kyverno</li><li>Cosign</li><li>Trivy</li><li>Azure DevOps</li><li>RDS</li><li>Redis</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/ahmed15-apt/final-project-NTI" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+            </p>
+
+         </div>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 208" role="img" aria-labelledby="d2-title d2-desc">
+              <title id="d2-title">Architecture of the NTI capstone platform</title>
+              <desc id="d2-desc">CloudFront and AWS WAF sit at the edge. Inside a multi-availability-zone VPC, three tiers run: a public ALB, private EKS with Kyverno, and private RDS Postgres with Redis. Secrets come from Vault and only signed images run.</desc>
+              <g class="n">
+                <rect x="60" y="4" width="220" height="28" rx="6"/><use class="ico" href="#i-shield" x="69.0" y="10.5" width="15" height="15"/>
+                <text x="181.0" y="22">CloudFront + AWS WAF</text>
+              </g>
+              <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><path class="aflow" pathLength="1" d="M170 32 V 45"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
+              <text class="lbl" x="8" y="58">AWS VPC · multi-AZ</text>
+              <rect class="group" x="4" y="62" width="332" height="142" rx="8"/>
+              <g class="n">
+                <rect x="14" y="74" width="312" height="28" rx="6"/><use class="ico" href="#i-network" x="23.0" y="80.5" width="15" height="15"/>
+                <text x="181.0" y="92">Public subnet · ALB</text>
+              </g>
+              <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><path class="aflow" pathLength="1" d="M170 102 V 113"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
+              <g class="n">
+                <rect x="14" y="114" width="312" height="28" rx="6"/><use class="ico" href="#i-boxes" x="23.0" y="120.5" width="15" height="15"/>
+                <text x="181.0" y="132">Private app · EKS + Kyverno</text>
+              </g>
+              <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><path class="aflow" pathLength="1" d="M170 142 V 153"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
+              <g class="n">
+                <rect x="14" y="156" width="312" height="28" rx="6"/><use class="ico" href="#i-database" x="23.0" y="162.5" width="15" height="15"/>
+                <text x="181.0" y="174">Private data · RDS Postgres + Redis</text>
+              </g>
+              <text class="lbl" x="14" y="198">Vault-injected secrets · signed images only</text>
+            </svg>
+            <figcaption>Modular Terraform with an S3 remote backend and DynamoDB locking; Trivy, Syft and Cosign run in the Azure DevOps pipeline.</figcaption>
+          </figure>
+        <a class="card-diagram" href="diagrams/aws-production-platform.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
+        </article>
+
+        <article class="card reveal" id="p4">
+          <div class="card-body">
+            <p class="card-kicker"><span class="card-no">04</span>Solo · Ansible · Linux</p>
+            <h3><a href="https://github.com/ahmed15-apt/Automated-Container-Registry-Ansible-Nexus-Linux-" rel="noopener">Automated Nexus Repository &amp; Private Registry</a></h3>
+            <p>
+              Build artifacts and images were being fetched from the internet on every deploy. One Ansible
+              playbook now installs Sonatype Nexus and a private Docker registry on a Linux worker node,
+              running as a systemd service under a non-root user with the firewall already open.
+            </p>
+            <dl class="stats">
+              <div class="stat">
+                <dt>Services on one node</dt>
+                <dd><span class="num" data-to="2">2</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Nexus port</dt>
+                <dd><span class="num" data-to="8081">8081</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Registry port</dt>
+                <dd><span class="num" data-to="5000">5000</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+              <div class="stat">
+                <dt>Run as</dt>
+                <dd><span class="word">systemd, non‑root</span></dd><span class="bar" aria-hidden="true"><span></span></span>
+              </div>
+            </dl>
+            <ul class="tags" aria-label="Stack">
+              <li>Ansible</li><li>Nexus</li><li>Docker</li><li>systemd</li><li>Linux</li><li>Firewall</li>
+            </ul>
+            <p class="card-links">
+              <a href="https://github.com/ahmed15-apt/Automated-Container-Registry-Ansible-Nexus-Linux-" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
+            </p>
+
+         </div>
+          <figure class="diagram">
+            <svg viewBox="0 0 340 180" role="img" aria-labelledby="d3-title d3-desc">
+              <title id="d3-title">Architecture of the automated Nexus and registry setup</title>
+              <desc id="d3-desc">An Ansible control node runs a playbook against a Linux worker node, which hosts Sonatype Nexus on port 8081 and a private Docker registry on port 5000 as systemd services. Builds then pull images over the local network.</desc>
+              <g class="n">
+                <rect x="4" y="18" width="112" height="44" rx="6"/><use class="ico" href="#i-scroll-text" x="13.0" y="32.5" width="15" height="15"/>
+                <text x="71.0" y="36">Ansible</text>
+                <text x="71.0" y="52">playbook</text>
+              </g>
+              <path class="a" pathLength="1" d="M118 40 H 138 M133 35 L139 40 L133 45"/><path class="aflow" pathLength="1" d="M118 40 H 138"/><circle class="dflow" r="1.5" style="offset-path:path('M118 40 H 138');--i:1"/>
+              <rect class="group" x="144" y="8" width="192" height="116" rx="8"/>
+              <text class="lbl" x="154" y="24">Linux worker node</text>
+              <g class="n">
+                <rect x="154" y="32" width="172" height="28" rx="6"/><use class="ico" href="#i-package" x="163.0" y="38.5" width="15" height="15"/>
+                <text x="251.0" y="50">Nexus :8081</text>
+              </g>
+              <g class="n">
+                <rect x="154" y="70" width="172" height="28" rx="6"/><use class="ico" href="#i-container" x="163.0" y="76.5" width="15" height="15"/>
+                <text x="251.0" y="88">Registry :5000</text>
+              </g>
+              <text class="lbl" x="154" y="116">systemd · non-root</text>
+              <path class="a" pathLength="1" d="M170 126 V 137 M165 132 L170 137 L175 132"/><path class="aflow" pathLength="1" d="M170 126 V 137"/><circle class="dflow" r="1.5" style="offset-path:path('M170 126 V 137');--i:2"/>
+              <g class="n">
+                <rect x="4" y="138" width="332" height="30" rx="6"/><use class="ico" href="#i-refresh-cw" x="13.0" y="145.5" width="15" height="15"/>
+                <text x="181.0" y="157">CI builds pull images over the LAN</text>
+              </g>
+            </svg>
+            <figcaption>Firewall ports 8081 and 5000 opened by the playbook; Nexus persists across restarts with Restart=on-abort.</figcaption>
+          </figure>
+        <a class="card-diagram" href="diagrams/nexus-registry.html">Open the interactive diagram <span aria-hidden="true">&#8594;</span></a>
+        </article>
       </div>
-      <figure class="diagram">
-        <svg viewBox="0 0 340 204" role="img" aria-labelledby="d0-title d0-desc">
-          <title id="d0-title">Topology of the SRE Agent Platform</title>
-          <desc id="d0-desc">Kong ingress in front of three services on k3d: an nginx web tier, a FastAPI api and a Redis-backed worker. ArgoCD app-of-apps delivers all of it, Prometheus, Grafana and Loki watch it, and a read-only diagnose agent reads pods and events.</desc>
-          <g class="n"><rect x="8" y="4" width="324" height="28" rx="6"/><text x="170" y="22">Kong ingress</text></g>
-          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
-          <text class="lbl" x="8" y="58">k3d cluster · delivered by ArgoCD app-of-apps</text>
-          <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
-          <g class="n"><rect x="14" y="74" width="312" height="26" rx="6"/><text x="170" y="91">nginx web</text></g>
-          <path class="a" pathLength="1" d="M170 100 V 108 M165 103 L170 108 L175 103"/><circle class="dflow" r="1.5" style="offset-path:path('M170 100 V 108');--i:2"/>
-          <g class="n"><rect x="14" y="109" width="312" height="26" rx="6"/><text x="170" y="126">FastAPI api</text></g>
-          <path class="a" pathLength="1" d="M170 135 V 143 M165 138 L170 143 L175 138"/><circle class="dflow" r="1.5" style="offset-path:path('M170 135 V 143');--i:0"/>
-          <g class="n"><rect x="14" y="144" width="312" height="26" rx="6"/><text x="170" y="161">Redis-backed worker</text></g>
-          <text class="lbl" x="14" y="182">Prometheus · Grafana · Loki · 43 rules · /diagnose</text>
-        </svg>
-      </figure>
-    </article>
-
-    <article class="card reveal" id="p2">
-      <div class="card-body">
-        <p class="card-kicker"><span class="card-no">02</span>Solo · AWS · Kubernetes</p>
-        <h3><a href="https://github.com/ahmed15-apt/units_task" rel="noopener">Units Task — CRUD API on Amazon EKS</a></h3>
-        <p>
-          A Node.js CRUD API needed to run with persistent data and no single point of failure.
-          It runs on EKS with a three-node MongoDB replica set on EBS volumes, behind an ALB Ingress,
-          with every piece of AWS infrastructure provisioned by Terraform.
-        </p>
-        <dl class="stats">
-          <div class="stat">
-            <dt>MongoDB replica nodes</dt>
-            <dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span style="--p:60%"></span></span>
-          </div>
-          <div class="stat">
-            <dt>HPA replicas, min to max</dt>
-            <dd><span class="num" data-to="1">1</span><span class="sep" aria-hidden="true">→</span><span class="num" data-to="5">5</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Availability zones</dt>
-            <dd><span class="num" data-to="2">2</span></dd><span class="bar" aria-hidden="true"><span style="--p:40%"></span></span>
-          </div>
-        </dl>
-        <ul class="tags" aria-label="Stack">
-          <li>AWS EKS</li><li>Terraform</li><li>Kubernetes</li><li>MongoDB</li><li>Docker</li><li>Node.js</li><li>ALB Ingress</li><li>HPA</li>
-        </ul>
-        <p class="card-links">
-          <a href="https://github.com/ahmed15-apt/units_task" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
-        </p>
-      </div>
-      <figure class="diagram">
-        <svg viewBox="0 0 340 204" role="img" aria-labelledby="d1-title d1-desc">
-          <title id="d1-title">Architecture of the EKS CRUD API</title>
-          <desc id="d1-desc">Traffic from the internet reaches an AWS load balancer and Ingress in public subnets, then a Kubernetes Service and three API pods with a horizontal autoscaler, then a three-node MongoDB replica set on EBS volumes. All of it sits inside an EKS cluster provisioned by Terraform.</desc>
-          <g class="n">
-            <rect x="8" y="4" width="324" height="28" rx="6"/>
-            <text x="170" y="22">Client / Internet</text>
-          </g>
-          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
-          <text class="lbl" x="8" y="58">EKS cluster · provisioned by Terraform</text>
-          <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
-          <g class="n">
-            <rect x="14" y="74" width="312" height="28" rx="6"/>
-            <text x="170" y="92">ALB Ingress · public subnets</text>
-          </g>
-          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
-          <g class="n">
-            <rect x="14" y="114" width="312" height="28" rx="6"/>
-            <text x="170" y="132">Service → API pods ×3 · HPA</text>
-          </g>
-          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
-          <g class="n">
-            <rect x="14" y="156" width="312" height="28" rx="6"/>
-            <text x="170" y="174">MongoDB replica set ×3 · EBS</text>
-          </g>
-          <text class="lbl" x="14" y="194">2 AZs · self-healing · private nodes</text>
-        </svg>
-        <figcaption>Terraform builds the VPC, subnets, NAT gateway, cluster and node group; kubectl only applies workloads.</figcaption>
-      </figure>
-    </article>
-
-    <article class="card reveal" id="p3">
-      <div class="card-body">
-        <p class="card-kicker"><span class="card-no">03</span>Team capstone · NTI DevOps track</p>
-        <h3><a href="https://github.com/ahmed15-apt/final-project-NTI" rel="noopener">Production-Grade Cloud Platform on AWS</a></h3>
-        <p>
-          A capstone that had to survive a security review, not just a demo. CloudFront and WAF at the edge,
-          EKS in private subnets, RDS Postgres and Redis with no public route, secrets injected by Vault,
-          and only Cosign-signed images admitted by Kyverno.
-        </p>
-        <dl class="stats">
-          <div class="stat">
-            <dt>VPC tiers</dt>
-            <dd><span class="num" data-to="3">3</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Secret injection</dt>
-            <dd><span class="word">Vault</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Image signing</dt>
-            <dd><span class="word">Cosign</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Admission control</dt>
-            <dd><span class="word">Kyverno</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-        </dl>
-        <ul class="tags" aria-label="Stack">
-          <li>AWS</li><li>EKS</li><li>Terraform</li><li>Vault</li><li>Kyverno</li><li>Cosign</li><li>Trivy</li><li>Azure DevOps</li><li>RDS</li><li>Redis</li>
-        </ul>
-        <p class="card-links">
-          <a href="https://github.com/ahmed15-apt/final-project-NTI" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
-        </p>
-      </div>
-      <figure class="diagram">
-        <svg viewBox="0 0 340 208" role="img" aria-labelledby="d2-title d2-desc">
-          <title id="d2-title">Architecture of the NTI capstone platform</title>
-          <desc id="d2-desc">CloudFront and AWS WAF sit at the edge. Inside a multi-availability-zone VPC, three tiers run: a public ALB, private EKS with Kyverno, and private RDS Postgres with Redis. Secrets come from Vault and only signed images run.</desc>
-          <g class="n">
-            <rect x="60" y="4" width="220" height="28" rx="6"/>
-            <text x="170" y="22">CloudFront + AWS WAF</text>
-          </g>
-          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
-          <text class="lbl" x="8" y="58">AWS VPC · multi-AZ</text>
-          <rect class="group" x="4" y="62" width="332" height="142" rx="8"/>
-          <g class="n">
-            <rect x="14" y="74" width="312" height="28" rx="6"/>
-            <text x="170" y="92">Public subnet · ALB</text>
-          </g>
-          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
-          <g class="n">
-            <rect x="14" y="114" width="312" height="28" rx="6"/>
-            <text x="170" y="132">Private app · EKS + Kyverno</text>
-          </g>
-          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
-          <g class="n">
-            <rect x="14" y="156" width="312" height="28" rx="6"/>
-            <text x="170" y="174">Private data · RDS Postgres + Redis</text>
-          </g>
-          <text class="lbl" x="14" y="198">Vault-injected secrets · signed images only</text>
-        </svg>
-        <figcaption>Modular Terraform with an S3 remote backend and DynamoDB locking; Trivy, Syft and Cosign run in the Azure DevOps pipeline.</figcaption>
-      </figure>
-    </article>
-
-    <article class="card reveal" id="p4">
-      <div class="card-body">
-        <p class="card-kicker"><span class="card-no">04</span>Solo · Ansible · Linux</p>
-        <h3><a href="https://github.com/ahmed15-apt/Automated-Container-Registry-Ansible-Nexus-Linux-" rel="noopener">Automated Nexus Repository &amp; Private Registry</a></h3>
-        <p>
-          Build artifacts and images were being fetched from the internet on every deploy. One Ansible
-          playbook now installs Sonatype Nexus and a private Docker registry on a Linux worker node,
-          running as a systemd service under a non-root user with the firewall already open.
-        </p>
-        <dl class="stats">
-          <div class="stat">
-            <dt>Services on one node</dt>
-            <dd><span class="num" data-to="2">2</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Nexus port</dt>
-            <dd><span class="num" data-to="8081">8081</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Registry port</dt>
-            <dd><span class="num" data-to="5000">5000</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="stat">
-            <dt>Run as</dt>
-            <dd><span class="word">systemd, non‑root</span></dd><span class="bar" aria-hidden="true"><span></span></span>
-          </div>
-        </dl>
-        <ul class="tags" aria-label="Stack">
-          <li>Ansible</li><li>Nexus</li><li>Docker</li><li>systemd</li><li>Linux</li><li>Firewall</li>
-        </ul>
-        <p class="card-links">
-          <a href="https://github.com/ahmed15-apt/Automated-Container-Registry-Ansible-Nexus-Linux-" rel="noopener">Repository <span aria-hidden="true">↗</span></a>
-        </p>
-      </div>
-      <figure class="diagram">
-        <svg viewBox="0 0 340 180" role="img" aria-labelledby="d3-title d3-desc">
-          <title id="d3-title">Architecture of the automated Nexus and registry setup</title>
-          <desc id="d3-desc">An Ansible control node runs a playbook against a Linux worker node, which hosts Sonatype Nexus on port 8081 and a private Docker registry on port 5000 as systemd services. Builds then pull images over the local network.</desc>
-          <g class="n">
-            <rect x="4" y="18" width="112" height="44" rx="6"/>
-            <text x="60" y="36">Ansible</text>
-            <text x="60" y="52">playbook</text>
-          </g>
-          <path class="a" pathLength="1" d="M118 40 H 138 M133 35 L139 40 L133 45"/><circle class="dflow" r="1.5" style="offset-path:path('M118 40 H 138');--i:1"/>
-          <rect class="group" x="144" y="8" width="192" height="116" rx="8"/>
-          <text class="lbl" x="154" y="24">Linux worker node</text>
-          <g class="n">
-            <rect x="154" y="32" width="172" height="28" rx="6"/>
-            <text x="240" y="50">Nexus :8081</text>
-          </g>
-          <g class="n">
-            <rect x="154" y="70" width="172" height="28" rx="6"/>
-            <text x="240" y="88">Registry :5000</text>
-          </g>
-          <text class="lbl" x="154" y="116">systemd · non-root</text>
-          <path class="a" pathLength="1" d="M170 126 V 137 M165 132 L170 137 L175 132"/><circle class="dflow" r="1.5" style="offset-path:path('M170 126 V 137');--i:2"/>
-          <g class="n">
-            <rect x="4" y="138" width="332" height="30" rx="6"/>
-            <text x="170" y="157">CI builds pull images over the LAN</text>
-          </g>
-        </svg>
-        <figcaption>Firewall ports 8081 and 5000 opened by the playbook; Nexus persists across restarts with Restart=on-abort.</figcaption>
-      </figure>
-    </article>
-  </section>
-
-
-  <section id="gallery" class="wrap section" aria-labelledby="gallery-title">
-    <h2 id="gallery-title">The work, drawn</h2>
-    <p class="section-note">The same four topologies at full size, one at a time. Swipe or scroll sideways for the next, or open any of them as an interactive diagram.</p>
-    <div class="gal">
-      <figure class="gal-slide"><a class="gal-link" href="diagrams/sre-agent-platform.html">
-        <img src="assets/gallery/01-sre-agent-platform.svg" alt="Topology of the SRE Agent Platform: Kong in front of an nginx web tier, a FastAPI api and a Redis-backed worker on k3d. ArgoCD delivers it, Prometheus, Grafana and Loki watch it, and a read-only diagnose agent reads pods and events." loading="lazy" decoding="async">
-        <figcaption><b>01  SRE Agent Platform</b><span>Kong in front of three services on k3d, delivered by ArgoCD app-of-apps, watched by Prometheus, Grafana and Loki, with a read-only diagnose agent.</span><em class="gal-open">Open the interactive diagram<span aria-hidden="true"> &#8594;</span></em></figcaption>
-      </a></figure>
-      <figure class="gal-slide"><a class="gal-link" href="diagrams/units-task.html">
-        <img src="assets/gallery/02-eks-crud-api.svg" alt="Architecture of the EKS CRUD API: internet traffic reaches an ALB and Ingress in public subnets, then a Service and three API pods with a horizontal autoscaler, then a three-node MongoDB replica set on EBS volumes, inside an EKS cluster provisioned by Terraform." loading="lazy" decoding="async">
-        <figcaption><b>02  Units Task — CRUD API on Amazon EKS</b><span>An ALB Ingress in public subnets, a Service and three API pods with an HPA, and a three-node MongoDB replica set on EBS, all provisioned by Terraform.</span><em class="gal-open">Open the interactive diagram<span aria-hidden="true"> &#8594;</span></em></figcaption>
-      </a></figure>
-      <figure class="gal-slide"><a class="gal-link" href="diagrams/aws-production-platform.html">
-        <img src="assets/gallery/03-aws-platform-capstone.svg" alt="Architecture of the NTI capstone platform: CloudFront and AWS WAF at the edge; inside a multi-availability-zone VPC a public ALB, private EKS with Kyverno, and private RDS Postgres with Redis. Secrets come from Vault and only signed images run." loading="lazy" decoding="async">
-        <figcaption><b>03  Production-Grade Cloud Platform on AWS</b><span>CloudFront and WAF at the edge, three VPC tiers, EKS and RDS private with no public route, secrets from Vault, only Cosign-signed images admitted.</span><em class="gal-open">Open the interactive diagram<span aria-hidden="true"> &#8594;</span></em></figcaption>
-      </a></figure>
-      <figure class="gal-slide"><a class="gal-link" href="diagrams/nexus-registry.html">
-        <img src="assets/gallery/04-nexus-private-registry.svg" alt="Topology of the Nexus repository and private registry: one Ansible playbook installs Nexus and a Docker registry on a Linux worker node, running as a systemd service under a non-root user with the firewall already open." loading="lazy" decoding="async">
-        <figcaption><b>04  Automated Nexus Repository &amp; Private Registry</b><span>One Ansible playbook installing Sonatype Nexus and a private Docker registry on a Linux node, as a systemd service under a non-root user.</span><em class="gal-open">Open the interactive diagram<span aria-hidden="true"> &#8594;</span></em></figcaption>
-      </a></figure>
+      <button class="rail-arrow rail-prev" type="button" aria-controls="proj-track"
+              aria-label="Previous project" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg>
+      </button>
+      <button class="rail-arrow rail-next" type="button" aria-controls="proj-track"
+              aria-label="Next project">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
+      </button>
+      <p class="rail-count" aria-hidden="true"><b class="rail-pos">01</b><span class="rail-total"> / 04</span></p>
     </div>
   </section>
 
@@ -497,6 +515,12 @@
     var cards = document.querySelectorAll('.card');
     for (var c = 0; c < cards.length; c++) cards[c].style.setProperty('--i', c);
 
+    var nodes = document.querySelectorAll('.diagram');
+    for (var g = 0; g < nodes.length; g++) {
+      var ns = nodes[g].querySelectorAll('.n');
+      for (var n = 0; n < ns.length; n++) ns[n].style.setProperty('--n', n);
+    }
+
     var items = document.querySelectorAll('.reveal');
     var nums = document.querySelectorAll('.num[data-to]');
     var shown = 0;
@@ -538,6 +562,99 @@
       items.forEach(show);
       nums.forEach(function (el) { el.textContent = el.getAttribute('data-to'); show(el); });
     }, 2500);
+  }
+
+  /* Node icons sit centred with their label: measure the label, then place the
+     glyph just left of it. Runs again once the webfont has settled. */
+  var placeIcons = function () {
+    var groups = document.querySelectorAll('.diagram .n');
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i], glyph = g.querySelector('.ico'), box = g.querySelector('rect');
+      if (!glyph || !box) continue;
+      var texts = g.querySelectorAll('text'), widest = 0;
+      for (var t = 0; t < texts.length; t++) {
+        var len = 0;
+        try { len = texts[t].getComputedTextLength(); } catch (e) { len = 0; }
+        if (len > widest) widest = len;
+      }
+      var x0 = parseFloat(box.getAttribute('x'));
+      var cx = x0 + parseFloat(box.getAttribute('width')) / 2;
+      glyph.setAttribute('x', Math.max(x0 + 6, cx - 11 - widest / 2).toFixed(1));
+    }
+  };
+  placeIcons();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIcons);
+
+  /* Projects rail. Runs whatever .motion and .par say: the arrows step one card
+     at a time, the index above jumps to a card, the arrows switch off at the
+     ends, and a #p3 deep link opens on that card. */
+  var track = document.getElementById('proj-track');
+  if (track) {
+    var rail = track.parentNode;
+    var cards = track.children;
+    var last = cards.length - 1;
+    var prevBtn = rail.querySelector('.rail-prev');
+    var nextBtn = rail.querySelector('.rail-next');
+    var posEl = rail.querySelector('.rail-pos');
+    var totalEl = rail.querySelector('.rail-total');
+    var at = 0, queued = 0;
+
+    if (totalEl) totalEl.textContent = ' / ' + ('0' + cards.length).slice(-2);
+
+    var offsetOf = function (i) { return cards[i].offsetLeft - track.offsetLeft; };
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var goTo = function (i) {
+      if (i < 0 || i > last) return;
+      track.scrollTo({ left: offsetOf(i), behavior: still ? 'auto' : 'smooth' });
+    };
+
+    var nearest = function () {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
+      for (var i = 0; i <= last; i++) {
+        var d = Math.abs(offsetOf(i) + cards[i].offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = i; }
+      }
+      return best;
+    };
+
+    var sync = function () {
+      at = nearest();
+      if (prevBtn) prevBtn.disabled = at <= 0;
+      if (nextBtn) nextBtn.disabled = at >= last;
+      if (posEl) posEl.textContent = ('0' + (at + 1)).slice(-2);
+    };
+
+    var reSync = function () {
+      if (queued) return;
+      queued = requestAnimationFrame(function () { queued = 0; sync(); });
+    };
+
+    track.addEventListener('scroll', reSync, { passive: true });
+    window.addEventListener('resize', reSync);
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { goTo(nearest() - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goTo(nearest() + 1); });
+
+    var jumps = document.querySelectorAll('.proj-index a');
+    for (var q = 0; q < jumps.length; q++) {
+      jumps[q].addEventListener('click', function (e) {
+        var id = this.getAttribute('href').slice(1);
+        for (var i = 0; i <= last; i++) {
+          if (cards[i].id === id) { e.preventDefault(); goTo(i); return; }
+        }
+      });
+    }
+
+    if (location.hash.length > 1) {
+      requestAnimationFrame(function () {
+        for (var i = 0; i <= last; i++) {
+          if ('#' + cards[i].id === location.hash) track.scrollLeft = offsetOf(i);
+        }
+        sync();
+      });
+    }
+    sync();
   }
 
   if (!par) return;

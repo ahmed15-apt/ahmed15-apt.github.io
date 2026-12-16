@@ -38,9 +38,32 @@ selected.
 
 ## Editing content
 
-- Projects live in the three `<article class="card">` blocks in `index.html`.
+- Projects live in the four `<article class="card">` blocks inside
+  `.proj-track` in `index.html`. The track is one horizontal row: each card is
+  `flex: 0 0 100%` with `scroll-snap-align: center`, so one card fills the row
+  and a swipe, a trackpad gesture or the side arrows move one card at a time.
+  The `.rail-arrow` buttons and the `01 / 04` counter are driven by the rail
+  block in the page script; the project index above jumps the row to a card
+  instead of scrolling the page. To add a fifth project, copy a card and one
+  `.proj-index` line: the arrows and the counter read the card count.
+- Each card carries an "Open the interactive diagram" link to its page under
+  `diagrams/`, which is the only route to those pages now that the gallery
+  section is gone. It is the card's third grid child, after the body and the
+  figure, so on one column it follows the diagram instead of sitting above it.
+- Cards in the row keep their own height (`align-items: flex-start`); the row
+  itself is as tall as the tallest, so the arrows and the counter never move.
 - Each diagram is a hand-written inline `<svg>`. The viewBox is 340 wide, so the
   labels stay readable at phone width.
+- Node glyphs are Lucide line icons (ISC licence) held once in the `<svg
+  class="sprite">` at the top of `<body>` and referenced with `<use>`; the label
+  and glyph are centred together by a few lines of script that measure the text.
+  Colour and stroke come from `.diagram .ico` in the stylesheet, so a new icon
+  is one `<symbol>` plus one `<use>`.
+- Each connector carries a second path, `.aflow`, drawn from the same `d` with
+  the arrowhead removed. It is the bright segment that runs down the line:
+  `pathLength="1"` makes the dash a fraction of the line, so the animation is
+  the same on a short connector and a long one, and the direction follows the
+  path as authored, top to bottom.
 - Colours and spacing are CSS variables at the top of `assets/styles.css`.
 - Each project card carries a `<dl class="stats">` row: value, a thin bar, then
   the label. `--p` on the inner bar span sets the fill width; leave it off for a
@@ -64,6 +87,11 @@ the page is complete and static; nothing is hidden waiting for a script.
   The real value is in the HTML, so it is correct without JavaScript.
 - Cards, tags and bars: one IntersectionObserver adds `.in`; delays come from
   `--i`, which the script writes on each card and each tag.
+- The card diagram loops while its card is in view, all in CSS on the existing
+  SVG: the bright segment runs down each connector (`.aflow`), the nodes light
+  in sequence (`--n` sets each node's delay) and the cluster boundary dashes
+  march. Nothing is rasterised, so the type and the gradients stay sharp at any
+  size, and `prefers-reduced-motion` stops all of it.
 - The hero scene is a light isometric drawing: a pale ground, dark UI panels on
   thin plates riding an orange ribbon, and his name in open ground between the
   runs. Two of the six panels are frosted rather than opaque, so the ground and
