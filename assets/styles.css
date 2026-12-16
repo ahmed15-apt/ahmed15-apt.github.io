@@ -400,14 +400,16 @@ h1 .w { display: inline-block; }
 /* The stage exists to give the glass something to refract. It is a static pool
    of very low-alpha colour over the page background - no photo, no animation,
    nothing that competes with the hero. */
-.about-stage {
+.about-stage,
+.panel-stage {
   position: relative;
   margin-top: 22px;
   padding: 26px 0;
   isolation: isolate;
 }
 
-.about-stage::before {
+.about-stage::before,
+.panel-stage::before {
   content: "";
   position: absolute;
   inset: -14% -5%;
@@ -423,7 +425,8 @@ h1 .w { display: inline-block; }
     linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0) 42%);
 }
 
-.about-card {
+.about-card,
+.panel {
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -440,7 +443,8 @@ h1 .w { display: inline-block; }
     0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.about-card::after {
+.about-card::after,
+.panel::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -455,7 +459,7 @@ h1 .w { display: inline-block; }
     linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 18%);
 }
 
-.about-card > * { position: relative; z-index: 1; }
+.about-card > *, .panel > * { position: relative; z-index: 1; }
 
 .about-head {
   display: flex;
@@ -1786,20 +1790,51 @@ html:not(.js) .rail-arrow { display: none; }
     rgba(0, 0, 0, 0.3) 22%,
     rgba(0, 0, 0, 0.44) 38%,
     rgba(0, 0, 0, 0.5) 58%,
-    rgba(0, 0, 0, 0.66) 74%,
-    rgba(0, 0, 0, 0.7) 83%,
+    /* his 5:30 note asks the scrim to still cover whatever the name and the
+       tech strip sit over. At 53% one scene of the film puts its own bright
+       "Cloud Practitioner" headline behind the tech strip and the strip fell to
+       4.06:1. The band from 74% to 83% is where the strip sits, so it carries
+       the extra 0.14 of black that brings the worst frame back over 4.5. */
+    rgba(0, 0, 0, 0.8) 74%,
+    rgba(0, 0, 0, 0.84) 83%,
     rgba(0, 0, 0, 0.42) 93%,
     rgba(0, 0, 0, 0) 100%);
 }
 .film-hero .hero-bg {
   opacity: 1;
   filter: none;
+  /* his 5:30 note: raise the film so more of its top shows and less of the
+     empty bottom band. Percentages are of the crop overflow, so the same value
+     moves a different number of pixels at each size - the numbers are in the
+     note below.
+     The film's own "Pipeline / BUILD - SHIP - OBSERVE" title block reaches
+     down to row 108 of the 900px film at its lowest point in the loop (the
+     subline settles lower than it starts), so ANY window starting above row
+     108 slices it. That leaves exactly two clean states at 1440: 61% and above
+     (window starts at row 110, title fully out) or 8% and below (window starts
+     at row 15, title fully in, and it then reads as a second headline above
+     the eyebrow). 61% is the one that keeps the composition he approved: the
+     tiles stay fully in frame, 23px lower than the old 48% framing, and the
+     title no longer creeps into the top fade. At 48% the subline's bottom 10px
+     was showing at the hero's top edge. 1% = 1.8px here.
+     48% was the old value, 18% was the lift that sliced the title, 53% still
+     left 13px of the subline in frame. */
+  object-position: center 61%;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%,
     #000 90%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 8%,
     #000 90%, transparent 100%);
 }
 @media (max-width: 699px) { .hero-bg { opacity: 0.38; filter: saturate(0.9) brightness(0.94) blur(10px); } }
+/* Phone: the film is a different crop, 390x1080 in a 436.7 hero, so 1% is
+   6.43px and the desktop value cannot transfer. Its title block reaches down
+   to row 149 at its lowest and every scene's content (tile grid, the single
+   big tile, the project card stack) starts at row 631 and runs to 1000. 27%
+   puts the window at rows 174..610, which clears the title by 25px and the
+   content by 21px, so nothing is in frame at any point of the 18s loop and
+   nothing can be sliced at either edge. 38% cut the big tile through its icon
+   (rows 650..710); 48% cut the same tile through its lower third. */
+@media (max-width: 699px) { .film-hero .hero-bg { object-position: center 27%; } }
 @media (prefers-reduced-motion: reduce) { .hero-bg { display: none; } }
 
 /* Ribbons: four wide blurred curves in muted orange, blue and violet on their
@@ -2074,4 +2109,157 @@ html:not(.js) .rail-arrow { display: none; }
   .rb-drift { animation: none; }
   .node.pop .node-tilewrap { animation: none; }
   .hero-wires .wire-run { display: none; }
+}
+
+/* ---------- panels: the intro card's shell, reused ----------
+   Skills, the credentials block, contact and the projects index all sit in the
+   same card as the intro: same radius, border, glass, sheen, padding and type
+   rhythm. They share the .about-card declarations rather than copying them, so
+   the family cannot drift apart. The glow behind each card is the same stage
+   pseudo-element the intro uses. */
+
+.panel-stage { margin-top: 6px; padding: 14px 0 10px; }
+
+.panel { margin: 0; }
+
+/* the card's name line, and the meta line under it */
+.panel-title {
+  font-family: var(--sans);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.panel-meta {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.panel-note {
+  margin: 14px 0 0;
+  max-width: 70ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #c8d4e0;
+}
+.panel-label {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---- the projects index: rows stay rows you press ---- */
+.panel-index .proj-head { margin: 0; padding: 0; border-bottom: 0; }
+.panel-index .panel-note { margin-top: 10px; }
+.panel-index .proj-index { margin: 20px 0 0; border-top: 0; }
+.panel-index .proj-index a {
+  padding: 13px 10px;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.panel-index .proj-index li:last-child a { border-bottom: 0; }
+.panel-index .proj-index a:hover {
+  background: rgba(110, 231, 168, 0.07);
+  padding-left: 16px;
+}
+.panel-index .proj-index .ar { font-size: 14px; color: var(--muted); }
+.panel-index .proj-index a:hover .ar { color: var(--accent); }
+
+/* ---- skills: three groups, the card carries the structure, so no row rules ---- */
+.panel-skills .skills { margin-top: 22px; }
+.panel-skills .skills h3 {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.panel-skills .skills li {
+  border-bottom: 0;
+  padding: 4px 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #c8d4e0;
+}
+
+/* ---- credentials: its own card, sized to six badges ---- */
+.panel-creds .creds-head { margin: 0; }
+.panel-creds .creds-tick { width: 18px; height: 18px; }
+.panel-creds .creds-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.panel-creds .cred {
+  min-height: 0;
+  padding: 14px 16px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  border: 1px solid rgba(233, 239, 245, 0.10);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.panel-creds .cred:hover {
+  border-color: rgba(110, 231, 168, 0.45);
+  background: rgba(110, 231, 168, 0.09);
+}
+.panel-creds .cred-mark-aws { height: 24px; }
+.panel-creds .cred-mark-gcp { height: 28px; }
+.panel-creds .cred-mark-redhat { height: 30px; }
+.panel-creds .cred-name {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--text);
+}
+.panel-creds .certs-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+.panel-creds .certs-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ---- contact: the three links are the actions, so the rows carry them ---- */
+.panel-contact .contact-list { margin: 16px 0 0; }
+.panel-contact .contact-list li { border-bottom: 0; padding: 12px 0; }
+.panel-contact .contact-list li + li { border-top: 1px solid var(--line-soft); }
+.panel-contact .contact-list a { font-size: 15.5px; color: var(--text); }
+.panel-contact .contact-list a:hover { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .panel { padding: 22px 20px; border-radius: 22px; }
+  .panel-title { font-size: 21px; }
+  .panel-stage { padding: 10px 0 8px; }
+  .panel-creds .creds-strip { grid-template-columns: 1fr; }
+  .panel-index .proj-index a { grid-template-columns: 34px 1fr 14px; gap: 10px; padding: 12px 8px; }
+  .panel-index .proj-index a:hover { padding-left: 12px; }
+  .panel-skills .skills { margin-top: 18px; }
+  .panel-skills .skills > div + div { border-top: 1px solid var(--line-soft); padding-top: 16px; }
+  .panel-skills .skills { gap: 16px; }
 }
