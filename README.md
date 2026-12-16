@@ -4,7 +4,9 @@ Static personal site for Ahmed Ibrahim Elodamy: `index.html`, `assets/styles.css
 an empty `.nojekyll`, and this note.
 
 No build step, no framework, no external requests. Open `index.html` in a browser
-and it works. No fonts, icons or analytics are fetched from anywhere.
+and it works. No fonts, icons or analytics are fetched from anywhere: Inter ships
+with the site as one latin-subset variable woff2 in `assets/fonts/`, and the hero
+videos live in `assets/`.
 
 ## Push it to GitHub Pages
 
@@ -62,19 +64,33 @@ the page is complete and static; nothing is hidden waiting for a script.
   The real value is in the HTML, so it is correct without JavaScript.
 - Cards, tags and bars: one IntersectionObserver adds `.in`; delays come from
   `--i`, which the script writes on each card and each tag.
-- The hero itself does not animate. It is a light isometric scene drawn as inline
-  SVG: a pale ground, six dark UI panels on thin plates riding one orange ribbon,
-  and his name in open ground between the two runs. Two drawings live in the
-  markup, a wide six-station one and a narrow three-station one, and a media
-  query picks one. Nothing is fetched, and with JavaScript off the scene is
-  complete, because nothing in it depends on a script.
+- The hero scene is a light isometric drawing: a pale ground, dark UI panels on
+  thin plates riding an orange ribbon, and his name in open ground between the
+  runs. Two of the six panels are frosted rather than opaque, so the ground and
+  the ribbon read faintly through them; the rest are solid. Three drawings live
+  in the markup, a wide six-station one, a tablet four-station one and a narrow
+  three-station one, and a media query picks one. With JavaScript off the scene
+  is complete, because nothing in it depends on a script.
+- The motion is a video, not CSS: three looping files cut from those drawings
+  (`assets/hero-1440.mp4|webm`, `hero-1300.*`, `hero-390.*`), muted, autoplay,
+  loop, playsinline, no controls, chosen per width by `<source media>`. The
+  payload cubes ride the ribbon from station to station and pause at each one,
+  the drawing drifts a few pixels, the hub breathes and its ring turns, and the
+  loop is eight seconds. Every animation in the cut completes a whole number of
+  cycles in eight seconds, so the last frame joins the first with no jump.
+- The drawings themselves stay in the page underneath the video and are what a
+  slow connection, a failed video or a `prefers-reduced-motion` visitor sees, so
+  the still is the same scene rather than a separate picture, and there is no
+  poster image to download.
 - The ground is painted by CSS on `.hero`, not by the SVG, and its gradient runs
   from the scene's light grey down to the page's own `#0A0C10` over the last
   quarter of the hero. That is what carries the light hero into the dark page
   without a seam, at any hero height.
-- Between 560px and 1299px the wide drawing hides its panels and leaves the two
-  ribbon runs, because at that width the panels come out around 110px wide and
-  stop being readable. Below 560px the narrow drawing is used instead, and below
+- Between 560px and 1299px the tablet drawing is used: four stations on two
+  straight runs at a constant 1:1 scale, so the panels stay the size of the
+  desktop ones instead of shrinking. Everything that must be seen sits inside
+  the middle 560 of that drawing, so a narrow viewport crops only the flanks,
+  where the ribbon runs on. Below 560px the narrow drawing is used, and below
   360px it drops its panels for the same reason.
 - Pointer: one `pointermove` listener writes `--mx` / `--my` (-1..1 from the
   viewport centre) on `:root` at most once per frame, after a short lerp. The
