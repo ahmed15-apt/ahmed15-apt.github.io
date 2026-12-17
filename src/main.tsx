@@ -7,6 +7,7 @@ import TerminalDemo from "@/components/terminal-demo";
 import { ImagesBadge } from "@/components/ui/images-badge";
 import { ProjectDiagramTabs } from "@/components/project-diagram-tabs";
 import FrostedGlassDockDemo from "@/components/frosted-glass-dock-demo";
+import SocialIcons from "@/components/ui/social-icons";
 import "./index.css";
 
 function GlassNavigation() {
@@ -39,6 +40,7 @@ function mount(id: string, element: React.ReactNode) {
 
 mount("liquid-glass-nav-root", <GlassNavigation />);
 mount("portfolio-dock-root", <FrostedGlassDockDemo />);
+mount("contact-socials-root", <SocialIcons />);
 mount("liquid-glass-hero-root", <LiquidGlassHeroDemo />);
 mount("terminal-demo-root", <TerminalDemo />);
 mount("images-badge-root", <ImagesBadge text="Gallery View" images={["assets/gallery/01-sre-agent-platform.svg", "assets/gallery/02-eks-crud-api.svg", "assets/gallery/03-aws-platform-capstone.svg"]} hoverSpread={35} hoverRotation={20} href="#p1" />);
