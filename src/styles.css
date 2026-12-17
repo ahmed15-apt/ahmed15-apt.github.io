@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* The page is permanently dark: the Aceternity components ship light/dark
+   variants, and the dark ones are the ones that belong on this page. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --accent: #aa88ff;
+  --text: #dddddd;
+  --muted: #8a8a8a;
+  --chip: #1c1c1c;
+  --line: #2a2a2a;
+}
+
+html {
+  height: 100%;
+  background: #000;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #000;
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  background: #000;
+}
+
+.page-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 45% at 50% 45%, rgba(140, 110, 255, 0.22), transparent 70%),
+    radial-gradient(40% 30% at 70% 60%, rgba(255, 255, 255, 0.08), transparent 70%),
+    #000;
+}
+
+/* ---------- glass nav (chrome) ---------- */
+
+.glass-nav {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 0 16px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.glass-nav[data-hidden="true"] {
+  transform: translateY(-160%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-sans {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- AXON ui layer ---------- */
+
+.axon-ui {
+  font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.axon-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.axon-name {
+  font-size: 20px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.axon-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.axon-counter {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.axon-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.axon-chip {
+  background: var(--chip);
+  padding: 5px 9px;
+  font-size: 11px;
+  color: #cfcfcf;
+}
+
+.axon-chip[data-active="true"] {
+  background: #e6e6e6;
+  color: #000;
+}
+
+.axon-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.axon-list::-webkit-scrollbar,
+.axon-about::-webkit-scrollbar {
+  display: none;
+}
+
+.axon-card {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.axon-thumb {
+  height: 160px;
+  border-radius: 2px;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.axon-thumb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.axon-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.axon-meta > div {
+  white-space: pre-line;
+}
+
+.axon-meta .axon-meta-l {
+  color: #fff;
+}
+
+.axon-meta .axon-meta-r {
+  color: var(--muted);
+  text-align: right;
+}
+
+.axon-about {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.axon-about .axon-block + .axon-block {
+  margin-top: 2.2em;
+}
+
+.axon-about h2 {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 0 0 1em;
+}
+
+.axon-about p {
+  margin: 0 0 1em;
+  text-align: justify;
+}
+
+.axon-about ul {
+  margin: 0;
+  padding: 0;
+  list-style: inside;
+}
+
+.axon-about a {
+  display: block;
+  text-decoration: underline;
+  margin: 4px 0;
+  transition: opacity 0.3s ease;
+}
+
+.axon-about a:hover {
+  opacity: 0.7;
+}
+
+.axon-blend {
+  mix-blend-mode: plus-lighter;
+}
+
+/* Inside a glass panel the text needs to sit normally, not additively. */
+.axon-text-panel .axon-about {
+  mix-blend-mode: normal;
+}
+
+/* The Terminal's log area is 20rem tall in the Aceternity source. On a
+   single screen the whole panel has to fit the viewport, so the log area is
+   shortened here instead of touching the component. */
+.terminal-compact .h-80 {
+  height: 12.5rem;
+}
+
+@media (max-width: 1279px) {
+  .main-grid {
+    grid-template-columns: 240px minmax(0, 1fr) 300px;
+    gap: 16px;
+  }
+}
+
+/* One screen on a phone cannot hold all four pieces side by side, so the
+   middle area becomes the one thing that scrolls - the page itself never does.
+   AXON's own <=760px rule still applies: chips and cards are hidden. */
+@media (max-width: 900px) {
+  .screen-inner {
+    padding: 96px 16px 16px;
+  }
+  .main-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .main-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .left-rail {
+    display: none;
+  }
+  .center-col {
+    flex: none;
+    gap: 20px;
+    min-height: auto;
+  }
+  .right-rail {
+    align-items: center;
+    flex: none;
+    padding-bottom: 8px;
+  }
+  .axon-about {
+    overflow: visible;
+  }
+  .axon-about p {
+    text-align: left;
+  }
+}
