@@ -24,6 +24,7 @@ function GlassNavigation() {
         <a href="#about" className="text-inherit no-underline hover:text-white">About</a>
         <a href="#projects" className="text-inherit no-underline hover:text-white">Projects</a>
         <a href="#skills" className="text-inherit no-underline hover:text-white">Skills</a>
+        <a href="#certificates" className="text-inherit no-underline hover:text-white">Certificates</a>
         <a href="#contact" className="text-inherit no-underline hover:text-white">Contact</a>
       </nav>
       <a href="mailto:ahmed.elodamy15@gmail.com" className="shrink-0 rounded-full bg-white px-4 py-2 text-[10px] font-medium !text-black no-underline hover:bg-violet-100">Get in touch</a>
