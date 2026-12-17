@@ -1,9 +1,22 @@
+@layer theme, base, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source "../components";
 @source "./";
+
+@layer base {
+  a {
+    color: inherit;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  button {
+    font: inherit;
+  }
+}
 
 @layer utilities {
   .no-visible-scrollbar {

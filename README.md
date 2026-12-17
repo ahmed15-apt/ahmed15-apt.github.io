@@ -15,4 +15,4 @@ The included `.github/workflows/deploy-pages.yml` builds and publishes `dist/` o
 
 The portfolio has About, Projects, Skills, Verified Credentials, and Contact sections. Each project has an Overview / Interactive Diagram tab and a link to open its Archify diagram in a new tab. Component source and examples are in `components/`; the diagrams, profile image, credentials marks, and project artwork are packaged locally under `public/`.
 
-The Liquid Glass hero keeps the supplied Aceternity screenshot image URL. Three.js also loads from jsDelivr for the particle background. The local workspace could not reach the npm registry during this task; GitHub Actions will install the declared dependencies during its build.
+The Liquid Glass hero uses the portfolio's particle canvas as its backdrop, avoiding an external hero image request. Three.js loads from jsDelivr. The local workspace could not reach the npm registry during this task; GitHub Actions will install the declared dependencies during its build.

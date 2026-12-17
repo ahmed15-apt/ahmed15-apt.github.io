@@ -1,10 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { IconArrowRight, IconRocket } from "@tabler/icons-react";
+import { IconArrowRight } from "@tabler/icons-react";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 
-const LINKS = ["About", "Projects", "Skills", "Contact"];
 const GLASS_SHADOW = "shadow-[0_10px_40px_rgb(0_0_0/0.18),inset_0_1px_0_rgb(255_255_255/0.45)]";
 
 export default function LiquidGlassHeroDemo() {
@@ -12,23 +11,16 @@ export default function LiquidGlassHeroDemo() {
   const interaction = reduceMotion ? {} : { whileHover: { scale: 1.03 }, whileTap: { scale: 0.97 } };
   return (
     <section className="relative isolate flex min-h-[44rem] w-full flex-col overflow-hidden px-4 text-white">
-      <img src="https://assets.aceternity.com/screenshots/13.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover object-[center_40%]" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
-      <LiquidGlass tint={0.1} scale={32} bevelDepth={12} className={`mx-auto mt-4 w-full max-w-4xl ${GLASS_SHADOW}`} contentClassName="flex items-center justify-between py-2 pr-2 pl-5">
-        <a href="#home" className="flex items-center gap-2 font-semibold"><IconRocket className="size-5" stroke={1.75}/>AXON</a>
-        <nav className="hidden items-center gap-7 text-sm text-white/80 md:flex" aria-label="Portfolio sections">{LINKS.map((link) => <a key={link} href={`#${link.toLowerCase()}`} className="hover:text-white">{link}</a>)}</nav>
-        <div className="flex items-center gap-2"><a href="https://github.com/ahmed15-apt" target="_blank" rel="noopener noreferrer" className="hidden px-3 text-sm text-white/80 hover:text-white sm:block">GitHub</a>
-          <motion.a {...interaction} href="#contact" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-neutral-900">Contact</motion.a></div>
-      </LiquidGlass>
       <div className="mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center py-20 text-center">
-        <a href="#projects" className="rounded-full"><LiquidGlass tint={0.12} scale={24} bevelDepth={10} aberration={2} className={GLASS_SHADOW} contentClassName="flex items-center gap-2 py-1.5 pr-3 pl-1.5 text-sm">
-          <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-neutral-900">Cairo</span><span className="text-white/90">Cloud / DevOps Engineer</span><IconArrowRight className="size-3.5 text-white/70"/>
+        <a href="#about" className="rounded-full no-underline"><LiquidGlass tint={0.12} scale={24} bevelDepth={10} aberration={2} className={GLASS_SHADOW} contentClassName="flex items-center gap-2 py-1.5 pr-3 pl-3 text-sm">
+          <span className="text-white/90">Cloud / DevOps Engineer</span><IconArrowRight className="size-3.5 text-white/70"/>
         </LiquidGlass></a>
         <h1 className="mt-6 text-5xl font-semibold tracking-tight text-balance [text-shadow:0_2px_16px_rgb(0_0_0/0.25)] md:text-7xl">Ahmed Ibrahim<br/>Elodamy</h1>
         <p className="mt-5 max-w-xl text-lg text-pretty text-white/80 [text-shadow:0_1px_8px_rgb(0_0_0/0.3)]">I build the pipelines, the infrastructure as code, and the monitoring that tells you when it breaks.</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <motion.a {...interaction} href="#projects" className="rounded-full"><LiquidGlass tint={0.2} className={GLASS_SHADOW} contentClassName="flex items-center gap-2 px-7 py-3.5 font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">Explore projects<IconArrowRight className="size-4"/></LiquidGlass></motion.a>
-          <motion.a {...interaction} href="https://github.com/ahmed15-apt" target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-7 py-3.5 font-medium text-neutral-900 shadow-lg">GitHub ↗</motion.a>
+          <motion.a {...interaction} href="#projects" className="rounded-full no-underline"><LiquidGlass tint={0.2} className={GLASS_SHADOW} contentClassName="flex items-center gap-2 px-7 py-3.5 font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">Explore projects<IconArrowRight className="size-4"/></LiquidGlass></motion.a>
+          <motion.a {...interaction} href="https://github.com/ahmed15-apt" target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-7 py-3.5 font-medium !text-black no-underline shadow-lg">GitHub ↗</motion.a>
         </div>
         <p className="mt-8 text-sm text-white/70">AWS · GCP · Kubernetes · Terraform · Ansible · CI/CD</p>
       </div>

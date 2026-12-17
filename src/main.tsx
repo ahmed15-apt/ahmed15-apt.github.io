@@ -18,7 +18,7 @@ function GlassNavigation() {
       contentClassName="flex items-center justify-between gap-3 py-2 pr-2 pl-5"
     >
       <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold text-white no-underline">
-        <IconRocket className="size-5" stroke={1.75} /> AXON
+        <IconRocket className="size-5" stroke={1.75} /> DevOps
       </a>
       <nav className="hidden items-center gap-4 text-[10px] text-white/80 sm:flex md:gap-6" aria-label="Portfolio sections">
         <a href="#about" className="text-inherit no-underline hover:text-white">About</a>
@@ -26,7 +26,7 @@ function GlassNavigation() {
         <a href="#skills" className="text-inherit no-underline hover:text-white">Skills</a>
         <a href="#contact" className="text-inherit no-underline hover:text-white">Contact</a>
       </nav>
-      <a href="mailto:ahmed.elodamy15@gmail.com" className="shrink-0 rounded-full bg-white px-4 py-2 text-[10px] font-medium text-neutral-900 no-underline hover:bg-violet-100">Get in touch</a>
+      <a href="mailto:ahmed.elodamy15@gmail.com" className="shrink-0 rounded-full bg-white px-4 py-2 text-[10px] font-medium !text-black no-underline hover:bg-violet-100">Get in touch</a>
     </LiquidGlass>
   );
 }
