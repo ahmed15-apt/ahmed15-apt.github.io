@@ -6,6 +6,7 @@ import LiquidGlassHeroDemo from "@/components/liquid-glass-hero-demo";
 import TerminalDemo from "@/components/terminal-demo";
 import { ImagesBadge } from "@/components/ui/images-badge";
 import { ProjectDiagramTabs } from "@/components/project-diagram-tabs";
+import FrostedGlassDockDemo from "@/components/frosted-glass-dock-demo";
 import "./index.css";
 
 function GlassNavigation() {
@@ -25,9 +26,8 @@ function GlassNavigation() {
         <a href="#projects" className="text-inherit no-underline hover:text-white">Projects</a>
         <a href="#skills" className="text-inherit no-underline hover:text-white">Skills</a>
         <a href="#certificates" className="text-inherit no-underline hover:text-white">Certificates</a>
-        <a href="#contact" className="text-inherit no-underline hover:text-white">Contact</a>
       </nav>
-      <a href="mailto:ahmed.elodamy15@gmail.com" className="shrink-0 rounded-full bg-white px-4 py-2 text-[10px] font-medium !text-black no-underline hover:bg-violet-100">Get in touch</a>
+      <a href="#contact" className="shrink-0 rounded-full bg-white px-4 py-2 text-[10px] font-medium !text-black no-underline hover:bg-violet-100">Get in touch</a>
     </LiquidGlass>
   );
 }
@@ -38,6 +38,7 @@ function mount(id: string, element: React.ReactNode) {
 }
 
 mount("liquid-glass-nav-root", <GlassNavigation />);
+mount("portfolio-dock-root", <FrostedGlassDockDemo />);
 mount("liquid-glass-hero-root", <LiquidGlassHeroDemo />);
 mount("terminal-demo-root", <TerminalDemo />);
 mount("images-badge-root", <ImagesBadge text="Gallery View" images={["assets/gallery/01-sre-agent-platform.svg", "assets/gallery/02-eks-crud-api.svg", "assets/gallery/03-aws-platform-capstone.svg"]} hoverSpread={35} hoverRotation={20} href="#p1" />);

@@ -7,6 +7,9 @@
 @source "./";
 
 @layer base {
+  body {
+    padding-bottom: 88px;
+  }
   a {
     color: inherit;
   }
