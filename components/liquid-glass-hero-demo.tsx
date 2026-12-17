@@ -17,7 +17,6 @@ export default function LiquidGlassHeroDemo() {
           <span className="text-white/90">Cloud / DevOps Engineer</span><IconArrowRight className="size-3.5 text-white/70"/>
         </LiquidGlass></a>
         <h1 className="mt-6 text-5xl font-semibold tracking-tight text-balance [text-shadow:0_2px_16px_rgb(0_0_0/0.25)] md:text-7xl">Ahmed Ibrahim<br/>Elodamy</h1>
-        <p className="mt-5 max-w-xl text-lg text-pretty text-white/80 [text-shadow:0_1px_8px_rgb(0_0_0/0.3)]">I build the pipelines, the infrastructure as code, and the monitoring that tells you when it breaks.</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <motion.a {...interaction} href="#projects" className="rounded-full no-underline"><LiquidGlass tint={0.2} className={GLASS_SHADOW} contentClassName="flex items-center gap-2 px-7 py-3.5 font-medium [text-shadow:0_1px_2px_rgb(0_0_0/0.25)]">Explore projects<IconArrowRight className="size-4"/></LiquidGlass></motion.a>
           <motion.a {...interaction} href="https://github.com/ahmed15-apt" target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-7 py-3.5 font-medium !text-black no-underline shadow-lg">GitHub ↗</motion.a>
