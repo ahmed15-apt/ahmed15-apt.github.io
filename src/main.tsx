@@ -8,6 +8,7 @@ import { ImagesBadge } from "@/components/ui/images-badge";
 import { ProjectDiagramTabs } from "@/components/project-diagram-tabs";
 import FrostedGlassDockDemo from "@/components/frosted-glass-dock-demo";
 import SocialIcons from "@/components/ui/social-icons";
+import { DeploymentPipeline, type Stage } from "@/components/ui/deployment-pipeline";
 import "./index.css";
 
 function GlassNavigation() {
@@ -46,6 +47,22 @@ mount("terminal-demo-root", <TerminalDemo />);
 mount("images-badge-root", <ImagesBadge text="Gallery View" images={["assets/gallery/01-sre-agent-platform.svg", "assets/gallery/02-eks-crud-api.svg", "assets/gallery/03-aws-platform-capstone.svg"]} hoverSpread={35} hoverRotation={20} href="#p1" />);
 
 document.querySelectorAll<HTMLElement>(".project-diagram-root").forEach((target) => {
+  if (target.id === "cicd-pipeline-root") {
+    const stages: Stage[] = [
+      { id: "test", name: "test", summary: "pytest + ruff", status: "passed", durationMs: 11_000, preview: ["SIMULATED TEST ACTIVITY", "ANIMATION RESULT · PASSED", "PREVIEW DATA ONLY"] },
+      { id: "chart", name: "chart", summary: "helm + kubeconform", status: "passed", durationMs: 6_000, preview: ["SIMULATED CHART ACTIVITY", "ANIMATION RESULT · PASSED", "PREVIEW DATA ONLY"] },
+      { id: "image", name: "image", summary: "docker build", status: "passed", durationMs: 22_000, preview: ["SIMULATED IMAGE ACTIVITY", "ANIMATION RESULT · PASSED", "PREVIEW DATA ONLY"] },
+    ];
+    createRoot(target).render(
+      <DeploymentPipeline
+        stages={stages}
+        runId="49870416647"
+        runUrl="https://github.com/ahmed15-apt/platform-agent/actions/runs/49870416647"
+        totalDuration="40s"
+      />,
+    );
+    return;
+  }
   const diagram = target.dataset.diagram;
   const title = target.closest(".project")?.querySelector("h3")?.textContent?.replace(/↗/g, "").trim() || "Project";
   if (diagram) createRoot(target).render(<ProjectDiagramTabs diagram={diagram} title={title} />);
