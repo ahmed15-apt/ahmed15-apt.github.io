@@ -22,7 +22,7 @@ function GlassNavigation() {
       <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold text-white no-underline">
         <IconRocket className="size-5" stroke={1.75} /> DevOps
       </a>
-      <nav className="hidden items-center gap-4 text-[10px] text-white/80 sm:flex md:gap-6" aria-label="Portfolio sections">
+      <nav className="hidden items-center gap-4 text-[10px] font-semibold text-white/80 sm:flex md:gap-6" aria-label="Portfolio sections">
         <a href="#about" className="text-inherit no-underline hover:text-white">About</a>
         <a href="#projects" className="text-inherit no-underline hover:text-white">Projects</a>
         <a href="#skills" className="text-inherit no-underline hover:text-white">Skills</a>
