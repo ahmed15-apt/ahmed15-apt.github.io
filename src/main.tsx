@@ -1,6 +1,48 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import App from "@/App";
-import "@/styles.css";
+import { IconRocket } from "@tabler/icons-react";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
+import LiquidGlassHeroDemo from "@/components/liquid-glass-hero-demo";
+import TerminalDemo from "@/components/terminal-demo";
+import { ImagesBadge } from "@/components/ui/images-badge";
+import { ProjectDiagramTabs } from "@/components/project-diagram-tabs";
+import "./index.css";
 
-createRoot(document.getElementById("root")!).render(<App />);
+function GlassNavigation() {
+  return (
+    <LiquidGlass
+      tint={0.1}
+      scale={32}
+      bevelDepth={12}
+      className="mx-auto w-full max-w-4xl rounded-full border border-white/20 shadow-[0_10px_40px_rgb(0_0_0/0.18),inset_0_1px_0_rgb(255_255_255/0.45)]"
+      contentClassName="flex items-center justify-between gap-3 py-2 pr-2 pl-5"
+    >
+      <a href="#home" className="flex shrink-0 items-center gap-2 font-semibold text-white no-underline">
+        <IconRocket className="size-5" stroke={1.75} /> AXON
+      </a>
+      <nav className="hidden items-center gap-4 text-[10px] text-white/80 sm:flex md:gap-6" aria-label="Portfolio sections">
+        <a href="#about" className="text-inherit no-underline hover:text-white">About</a>
+        <a href="#projects" className="text-inherit no-underline hover:text-white">Projects</a>
+        <a href="#skills" className="text-inherit no-underline hover:text-white">Skills</a>
+        <a href="#contact" className="text-inherit no-underline hover:text-white">Contact</a>
+      </nav>
+      <a href="mailto:ahmed.elodamy15@gmail.com" className="shrink-0 rounded-full bg-white px-4 py-2 text-[10px] font-medium text-neutral-900 no-underline hover:bg-violet-100">Get in touch</a>
+    </LiquidGlass>
+  );
+}
+
+function mount(id: string, element: React.ReactNode) {
+  const target = document.getElementById(id);
+  if (target) createRoot(target).render(element);
+}
+
+mount("liquid-glass-nav-root", <GlassNavigation />);
+mount("liquid-glass-hero-root", <LiquidGlassHeroDemo />);
+mount("terminal-demo-root", <TerminalDemo />);
+mount("images-badge-root", <ImagesBadge text="Gallery View" images={["assets/gallery/01-sre-agent-platform.svg", "assets/gallery/02-eks-crud-api.svg", "assets/gallery/03-aws-platform-capstone.svg"]} hoverSpread={35} hoverRotation={20} href="#p1" />);
+
+document.querySelectorAll<HTMLElement>(".project-diagram-root").forEach((target) => {
+  const diagram = target.dataset.diagram;
+  const title = target.closest(".project")?.querySelector("h3")?.textContent?.replace(/↗/g, "").trim() || "Project";
+  if (diagram) createRoot(target).render(<ProjectDiagramTabs diagram={diagram} title={title} />);
+});

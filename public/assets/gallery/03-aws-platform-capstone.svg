@@ -1,0 +1,26 @@
+<svg viewBox="0 0 340 208" role="img" aria-labelledby="d2-title d2-desc" xmlns="http://www.w3.org/2000/svg"><style>.n rect{fill:#141a22;stroke:#2c3644;stroke-width:1}.n text{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;font-size:11px;fill:#d3dee9;text-anchor:middle}.group{fill:none;stroke:#33404f;stroke-width:1;stroke-dasharray:4 4}.a{stroke:#4a5a6b;stroke-width:1.2;fill:none}.lbl{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;font-size:9px;fill:#8b9aa9;letter-spacing:.02em}</style>
+          <title id="d2-title">Architecture of the NTI capstone platform</title>
+          <desc id="d2-desc">CloudFront and AWS WAF sit at the edge. Inside a multi-availability-zone VPC, three tiers run: a public ALB, private EKS with Kyverno, and private RDS Postgres with Redis. Secrets come from Vault and only signed images run.</desc>
+          <g class="n">
+            <rect x="60" y="4" width="220" height="28" rx="6"/>
+            <text x="170" y="22">CloudFront + AWS WAF</text>
+          </g>
+          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
+          <text class="lbl" x="8" y="58">AWS VPC · multi-AZ</text>
+          <rect class="group" x="4" y="62" width="332" height="142" rx="8"/>
+          <g class="n">
+            <rect x="14" y="74" width="312" height="28" rx="6"/>
+            <text x="170" y="92">Public subnet · ALB</text>
+          </g>
+          <path class="a" pathLength="1" d="M170 102 V 113 M165 108 L170 113 L175 108"/><circle class="dflow" r="1.5" style="offset-path:path('M170 102 V 113');--i:2"/>
+          <g class="n">
+            <rect x="14" y="114" width="312" height="28" rx="6"/>
+            <text x="170" y="132">Private app · EKS + Kyverno</text>
+          </g>
+          <path class="a" pathLength="1" d="M170 142 V 153 M165 148 L170 153 L175 148"/><circle class="dflow" r="1.5" style="offset-path:path('M170 142 V 153');--i:0"/>
+          <g class="n">
+            <rect x="14" y="156" width="312" height="28" rx="6"/>
+            <text x="170" y="174">Private data · RDS Postgres + Redis</text>
+          </g>
+          <text class="lbl" x="14" y="198">Vault-injected secrets · signed images only</text>
+        </svg>

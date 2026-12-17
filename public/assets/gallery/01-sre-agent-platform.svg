@@ -1,0 +1,14 @@
+<svg viewBox="0 0 340 204" role="img" aria-labelledby="d0-title d0-desc" xmlns="http://www.w3.org/2000/svg"><style>.n rect{fill:#141a22;stroke:#2c3644;stroke-width:1}.n text{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;font-size:11px;fill:#d3dee9;text-anchor:middle}.group{fill:none;stroke:#33404f;stroke-width:1;stroke-dasharray:4 4}.a{stroke:#4a5a6b;stroke-width:1.2;fill:none}.lbl{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Arial, sans-serif;font-size:9px;fill:#8b9aa9;letter-spacing:.02em}</style>
+          <title id="d0-title">Topology of the SRE Agent Platform</title>
+          <desc id="d0-desc">Kong ingress in front of three services on k3d: an nginx web tier, a FastAPI api and a Redis-backed worker. ArgoCD app-of-apps delivers all of it, Prometheus, Grafana and Loki watch it, and a read-only diagnose agent reads pods and events.</desc>
+          <g class="n"><rect x="8" y="4" width="324" height="28" rx="6"/><text x="170" y="22">Kong ingress</text></g>
+          <path class="a" pathLength="1" d="M170 32 V 45 M165 40 L170 45 L175 40"/><circle class="dflow" r="1.5" style="offset-path:path('M170 32 V 45');--i:1"/>
+          <text class="lbl" x="8" y="58">k3d cluster · delivered by ArgoCD app-of-apps</text>
+          <rect class="group" x="4" y="62" width="332" height="138" rx="8"/>
+          <g class="n"><rect x="14" y="74" width="312" height="26" rx="6"/><text x="170" y="91">nginx web</text></g>
+          <path class="a" pathLength="1" d="M170 100 V 108 M165 103 L170 108 L175 103"/><circle class="dflow" r="1.5" style="offset-path:path('M170 100 V 108');--i:2"/>
+          <g class="n"><rect x="14" y="109" width="312" height="26" rx="6"/><text x="170" y="126">FastAPI api</text></g>
+          <path class="a" pathLength="1" d="M170 135 V 143 M165 138 L170 143 L175 138"/><circle class="dflow" r="1.5" style="offset-path:path('M170 135 V 143');--i:0"/>
+          <g class="n"><rect x="14" y="144" width="312" height="26" rx="6"/><text x="170" y="161">Redis-backed worker</text></g>
+          <text class="lbl" x="14" y="182">Prometheus · Grafana · Loki · 43 rules · /diagnose</text>
+        </svg>

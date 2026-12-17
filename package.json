@@ -1,1 +1,29 @@
-{"name":"axon-portfolio-page","private":true,"version":"1.0.0","type":"module","scripts":{"build":"vite build","dev":"vite"},"dependencies":{"@tabler/icons-react":"^3.59.0","@tailwindcss/vite":"^4.3.5","@types/react":"^18.3.33","@types/react-dom":"^18.3.7","@vitejs/plugin-react":"^4.7.0","clsx":"^2.1.1","motion":"^12.43.0","puppeteer-core":"^23.11.1","react":"^18.3.1","react-dom":"^18.3.1","tailwind-merge":"^2.6.2","tailwindcss":"^4.3.5","three":"^0.150.1","typescript":"^5.9.3","vite":"^5.4.21","vite-plugin-singlefile":"^2.3.4"}}
+{
+  "name": "axon-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.31.0",
+    "clsx": "^2.1.1",
+    "motion": "^12.23.24",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/react": "^19.2.6",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.3",
+    "vite": "^6.0.0",
+    "@types/node": "^22.10.0"
+  }
+}
